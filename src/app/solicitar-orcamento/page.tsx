@@ -1,3 +1,4 @@
+import { SiteFlags } from "@/components/SiteFlags";
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -23,6 +24,7 @@ export default function SolarQuotePage() {
             <header className={styles.brandRow}>
                 <Image src="/logo-branca.svg" width={142} height={38} alt="DWalt Energia" className={styles.logo} />
                 <span>DESDE 2016</span>
+                <SiteFlags />
             </header>
             <div className={styles.housePhoto}>
                 <Image unoptimized src="/orcamento-casa.webp" alt="Casa com painéis solares ao pôr do sol" fill sizes="(min-width: 600px) 560px, 100vw" preload className={styles.houseImage} />

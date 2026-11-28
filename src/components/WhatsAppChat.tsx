@@ -7,16 +7,17 @@ import { Button } from "./ui/button";
 import { COMPANY_INFO } from "@/lib/data/company";
 import { trackContact } from "@/lib/tracking";
 
-export default function WhatsAppChat() {
+import { WhatsAppIcon } from "./WhatsAppIcon";
+
+export default function WhatsAppChat({ compact = false }: { compact?: boolean }) {
     const [isOpen, setIsOpen] = useState(false);
     const [showTooltip, setShowTooltip] = useState(false);
 
     useEffect(() => {
-        const timer = setTimeout(() => {
-            if (!isOpen) setShowTooltip(true);
-        }, 5000);
+        if (compact || isOpen) return;
+        const timer = setTimeout(() => setShowTooltip(true), 5000);
         return () => clearTimeout(timer);
-    }, [isOpen]);
+    }, [compact, isOpen]);
 
     const handleOpenChat = () => {
         const nextState = !isOpen;
@@ -30,14 +31,14 @@ export default function WhatsAppChat() {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-[60] flex flex-col items-end">
+        <div className={`fixed z-[60] flex flex-col items-end ${compact ? "bottom-[max(12px,env(safe-area-inset-bottom))] right-3" : "bottom-6 right-6"}`}>
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
                         initial={{ opacity: 0, scale: 0.8, y: 20, transformOrigin: "bottom right" }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.8, y: 20 }}
-                        className="mb-4 w-[320px] sm:w-[360px] overflow-hidden rounded-2xl bg-card border border-border shadow-2xl"
+                        className="mb-4 w-[min(320px,calc(100vw-2rem))] sm:w-[360px] overflow-hidden rounded-2xl bg-card border border-border shadow-2xl"
                     >
                         {/* Header */}
                         <div className="bg-primary p-4 text-primary-foreground flex items-center justify-between">
@@ -96,7 +97,7 @@ export default function WhatsAppChat() {
             {/* Main Bubble Button */}
             <div className="relative">
                 <AnimatePresence>
-                    {showTooltip && (
+                    {!compact && showTooltip && (
                         <motion.div
                             initial={{ opacity: 0, x: 10 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -119,6 +120,8 @@ export default function WhatsAppChat() {
                 >
                     {isOpen ? (
                         <X className="w-7 h-7" />
+                    ) : compact ? (
+                        <span className="block size-7"><WhatsAppIcon /></span>
                     ) : (
                         <>
                             <MessageCircle className="w-7 h-7" />

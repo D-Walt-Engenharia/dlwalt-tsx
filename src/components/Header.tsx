@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteFlags } from "@/components/SiteFlags";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Sun, ChevronDown, Calculator, PiggyBank, Users, MapPin, FileText, Shield, BookOpen, Briefcase } from "lucide-react";
@@ -58,13 +59,13 @@ export function Header() {
             )}
             onMouseLeave={() => setActiveDropdown(null)}
         >
-            <div className="container mx-auto flex items-center justify-between px-4">
-                <Link href="/" className="flex items-center gap-2 relative z-50">
+            <div className="container mx-auto flex items-center gap-3 px-4 lg:gap-5">
+                <Link href="/" className="mr-auto flex items-center gap-2 relative z-50">
                     <img src="/logo-branca.svg" alt="DWalt Energia" width={158} height={40} className="h-10 w-[158px] shrink-0" />
                 </Link>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden md:flex items-center gap-8">
+                <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
                     <Link
                         href="/#home"
                         className={cn(
@@ -112,10 +113,12 @@ export function Header() {
                     </Link>
                 </nav>
 
+                <div className="relative z-50 flex shrink-0 items-center"><SiteFlags /></div>
+
                 {/* Mobile Menu Button */}
                 <button
                     className={cn(
-                        "md:hidden z-50 transition-colors",
+                        "lg:hidden z-50 flex size-11 items-center justify-center transition-colors",
                         isScrolled || mobileMenuOpen ? "text-foreground" : "text-white"
                     )}
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -130,7 +133,7 @@ export function Header() {
             {/* Desktop Mega Menu Dropdown */}
             {activeDropdown && (
                 <div
-                    className="hidden md:block absolute top-full left-0 w-full bg-background/95 backdrop-blur-xl border-t border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
+                    className="hidden lg:block absolute top-full left-0 w-full bg-background/95 backdrop-blur-xl border-t border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
                     onMouseEnter={() => setActiveDropdown(activeDropdown)}
                     onMouseLeave={() => setActiveDropdown(null)}
                 >
@@ -173,7 +176,7 @@ export function Header() {
 
             {/* Mobile Menu Overlay */}
             {mobileMenuOpen && (
-                <nav id="mobile-navigation" aria-label="Navegação principal" className="fixed inset-0 z-40 bg-background pt-24 px-4 md:hidden flex flex-col gap-4 overflow-y-auto">
+                <nav id="mobile-navigation" aria-label="Navegação principal" className="fixed inset-0 z-40 bg-background pt-24 px-4 lg:hidden flex flex-col gap-4 overflow-y-auto">
                     <Link
                         href="/#home"
                         className="text-lg font-medium py-3 border-b border-border/50"

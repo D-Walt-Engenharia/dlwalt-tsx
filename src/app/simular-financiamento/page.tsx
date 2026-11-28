@@ -1,4 +1,5 @@
 'use client';
+import { SiteFlags } from "@/components/SiteFlags";
 import { GA4_MEASUREMENT_ID, trackConfirmedAnalyticsLead } from '@/lib/analytics';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
@@ -331,6 +332,7 @@ export default function FinancingSimulatorPage() {
                 <Link href="/" aria-label="Página inicial da DWalt Energia">
                     <Image src="/logo-branca.svg" alt="DWalt Energia" width={168} height={44} unoptimized />
                 </Link>
+                <div className="financing-flags"><SiteFlags /></div>
             </header>
 
             <section className="financing-hero relative w-full" aria-labelledby="financing-page-title">

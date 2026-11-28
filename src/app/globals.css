@@ -292,7 +292,8 @@
 /* Approved financing layout 02: Azul profundo. Scoped to this route. */
 .financing-shell.financing-blue { position: relative; background: #071321; }
 .financing-blue .financing-brandbar { position: absolute; inset: 0 0 auto; z-index: 20; height: 96px; padding: 25px 20px 22px; display: flex; justify-content: center; align-items: flex-start; background: linear-gradient(180deg, rgba(4,15,27,.85), transparent); }
-.financing-brandbar img { display: block; width: 168px; height: 44px; object-fit: contain; }
+.financing-brandbar > a img { display: block; width: 168px; height: 44px; object-fit: contain; }
+.financing-flags { position: absolute; inset-inline-end: max(16px, env(safe-area-inset-right)); top: 36px; }
 .financing-blue .financing-hero { padding: 0; overflow: visible; }
 .financing-house { max-width: 1120px; margin: 0 auto; height: clamp(320px, 48vw, 560px); overflow: hidden; background: #122637; }
 .financing-house > img { object-position: center 45%; }
@@ -334,7 +335,8 @@
 .financing-footer { padding: 35px 20px 32px; text-align: center; font-size: .88rem; font-style: italic; letter-spacing: .045em; color: #d8e3ed; }
 @media (max-width: 639px) {
     .financing-blue .financing-brandbar { height: 84px; padding-top: 20px; }
-    .financing-brandbar img { width: 148px; height: 39px; }
+    .financing-brandbar > a img { width: 148px; height: 39px; }
+    .financing-flags { top: 29px; }
     .financing-house { height: 310px; }
     .financing-hero-copy { margin-top: -45px; padding-inline: 16px; }
     .financing-eyebrow { font-size: .64rem; letter-spacing: .12em; margin-bottom: 12px; }

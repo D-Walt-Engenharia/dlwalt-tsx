@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteFlags } from "@/components/SiteFlags";
 import { useAuth } from "@/providers/auth-provider";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -159,15 +160,15 @@ export default function AdminLayout({
             {/* Main Content */}
             <main className="flex-1 flex flex-col h-full overflow-hidden">
                 {/* Mobile Header */}
-                <header className="md:hidden h-16 border-b border-white/10 flex items-center justify-between px-4 bg-black/50 shrink-0">
-                    <div className="flex items-center gap-3">
+                <header className="h-16 md:h-10 border-b border-white/10 flex items-center justify-end px-4 bg-black/50 shrink-0">
+                    <div className="mr-auto flex items-center gap-3 md:hidden">
                         <button onClick={() => setIsMobileMenuOpen(true)} className="text-gray-400 hover:text-white">
                             <Menu className="w-6 h-6" />
                         </button>
                         <span className="font-bold text-lg">DWalt Admin</span>
                     </div>
 
-                    {/* Optional: Add user avatar or simpler logout here if desired, keeping it clean for now */}
+                    <SiteFlags />
                 </header>
 
                 <div className="flex-1 overflow-y-auto p-4 md:p-8">
