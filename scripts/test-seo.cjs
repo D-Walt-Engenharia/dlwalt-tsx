@@ -325,5 +325,14 @@ test('price and panel searches respect service areas and the reviewed consumptio
         }
     }
     assert.deepEqual(MONTHLY_CONSUMPTION_EXAMPLES, [500, 600, 800, 900, 1000, 1200, 1500, 1800, 2000]);
-    assert.deepEqual(MONTHLY_CONSUMPTION_EXAMPLES.map(kwh => estimateSolarArray(kwh).panels), [7, 9, 11, 13, 14, 17, 21, 25, 27]);
+    assert.deepEqual(MONTHLY_CONSUMPTION_EXAMPLES.map(kwh => estimateSolarArray(kwh).panels), [8, 10, 13, 15, 16, 19, 24, 29, 32]);
+});
+
+
+test('600 W panel sizing rounds up only after accounting for 21% system losses', () => {
+    const { estimateSolarArray } = load('src/lib/solar-constants.ts');
+    assert.deepEqual(estimateSolarArray(63.99), { systemSize: 0.6, panels: 1 });
+    assert.deepEqual(estimateSolarArray(64), { systemSize: 1.2, panels: 2 });
+    assert.deepEqual(estimateSolarArray(1000), { systemSize: 9.6, panels: 16 });
+    assert.deepEqual(estimateSolarArray(6399), { systemSize: 60, panels: 100 });
 });

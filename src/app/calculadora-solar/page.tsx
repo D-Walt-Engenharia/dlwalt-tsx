@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Sun, Zap, ArrowRight, Wallet, MapPin, BarChart3, TrendingUp, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { ENERGY_PRICE, ENERGY_INFLATION, estimateSolarArray, REFERENCE_PANEL_WATTS, REFERENCE_SUN_HOURS, MONTHLY_CONSUMPTION_EXAMPLES } from '@/lib/solar-constants';
+import { ENERGY_PRICE, ENERGY_INFLATION, estimateSolarArray, REFERENCE_PANEL_WATTS, REFERENCE_SUN_HOURS, SYSTEM_LOSS_PERCENT, MONTHLY_CONSUMPTION_EXAMPLES } from '@/lib/solar-constants';
 import { redirectToWhatsApp } from '@/lib/whatsapp-quote';
 
 export default function SolarCalculatorPage() {
@@ -114,7 +114,7 @@ export default function SolarCalculatorPage() {
 
 
 
-        const simulationText = `Olá, fiz uma simulação no site.\n\n*Simulação realizada:*\n- Cidade/UF: ${cityUf}\n- Consumo mensal: ${kwhValue} kWh\n- Placas estimadas: ${panelsVal} de ${REFERENCE_PANEL_WATTS} W\n- Sistema Estimado: ${systemSizeVal.toFixed(2)} kWp\n- Economia Mensal: ${formattedMonthlySavings}\n- Retorno (Payback): ${formattedPayback}\n- Economia Total (25 anos): ${formattedTotalSavings}`;
+        const simulationText = `Olá, fiz uma simulação no site.\n\n*Simulação realizada:*\n- Cidade/UF: ${cityUf}\n- Consumo mensal: ${kwhValue} kWh\n- Placas estimadas: ${panelsVal} de ${REFERENCE_PANEL_WATTS} W\n- Perdas consideradas no dimensionamento: ${SYSTEM_LOSS_PERCENT}%\n- Potência das placas: ${systemSizeVal.toFixed(2)} kWp\n- Economia Mensal: ${formattedMonthlySavings}\n- Retorno (Payback): ${formattedPayback}\n- Economia Total (25 anos): ${formattedTotalSavings}`;
 
         setResult({
             irradiation: REFERENCE_SUN_HOURS.toFixed(2),
@@ -205,7 +205,7 @@ export default function SolarCalculatorPage() {
                                     <p className="text-xs text-gray-500">Verifique este valor na sua conta de luz.</p>
                                     <fieldset id="consumo-em-kwh" className="scroll-mt-24 space-y-2">
                                         <legend className="font-medium">Qual kit de energia solar atende ao meu consumo mensal?</legend>
-                                        <p className="text-sm text-gray-300">Escolha o kit com o consumo mais próximo da média da sua fatura ou digite outro valor acima. A estimativa usa módulos de {REFERENCE_PANEL_WATTS} W e {REFERENCE_SUN_HOURS.toLocaleString('pt-BR')} horas de sol pleno por dia. Sombra, orientação do telhado e perdas alteram a geração real.</p>
+                                        <p className="text-sm text-gray-300">Escolha o kit com o consumo mais próximo da média da sua fatura ou digite outro valor acima. A estimativa considera módulos de {REFERENCE_PANEL_WATTS} W, {REFERENCE_SUN_HOURS.toLocaleString('pt-BR')} horas de sol pleno por dia e {SYSTEM_LOSS_PERCENT}% de perdas no sistema ao longo de um mês de 30 dias. A geração real varia com as condições do telhado e do sol.</p>
                                         <div className="grid grid-cols-2 gap-2">
                                             {MONTHLY_CONSUMPTION_EXAMPLES.map(consumption => (
                                                 <button key={consumption} id={`kit-${consumption}-kwh`} type="button" aria-pressed={kwh === consumption}
@@ -264,7 +264,7 @@ export default function SolarCalculatorPage() {
                                     {/* Detalhes Técnicos */}
                                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                                         <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                                            <p className="text-xs text-gray-400 mb-1">Sistema</p>
+                                            <p className="text-xs text-gray-400 mb-1">Potência das placas</p>
                                             <p className="text-lg font-bold text-white">{result.systemSize} kWp</p>
                                         </div>
                                         <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
