@@ -24,7 +24,8 @@
 .page .textLink .icon{width:18px;height:18px}
 .page .textLink:hover{color:#87f4b8}
 .page .siteHeader{background:#08110e;border-bottom:1px solid #ffffff0f}
-.page .headerInner{height:88px;display:flex;align-items:center;justify-content:space-between}
+.page .headerInner{height:88px;display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+.page .headerInner>a:first-child{margin-inline-end:auto}
 .page .brand{width:148px;height:auto}
 .page .desktopNav{display:flex;align-items:center;gap:30px;font-size:12px;font-weight:500;color:#d8e2da}
 .page .desktopNav>a:hover{color:var(--green)}

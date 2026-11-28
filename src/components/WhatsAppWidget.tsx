@@ -26,5 +26,5 @@ export function WhatsAppWidget() {
     if (pathname === "/simular-financiamento" || pathname?.startsWith("/simular-financiamento/")) return null;
     // The approved regional layout provides its own visible contact buttons.
     if (isRegionalRoute(pathname)) return null;
-    return <WhatsAppChat />;
+    return <WhatsAppChat compact={pathname === "/calculadora-solar" || pathname === "/calculadora-solar/"} />;
 }

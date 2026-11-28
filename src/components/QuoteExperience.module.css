@@ -3,6 +3,8 @@
 .experience { min-width: 0; background: #111416; border: 1px solid #34383c; border-radius: 22px; overflow: hidden; }
 .brandRow { padding: 20px 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .brandRow > span { font-size: 10px; letter-spacing: .13em; color: #d0d3d5; white-space: nowrap; }
+.landingCard .brandRow { column-gap: 10px; }
+.landingCard .brandRow > span:first-of-type { margin-inline-start: auto; }
 .logo { object-fit: contain; width: 142px; height: 38px; }
 .photo { height: 180px; position: relative; background: #24292c; overflow: hidden; }
 .photoImage { object-fit: cover; object-position: center 62%; }

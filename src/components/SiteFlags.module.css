@@ -1,0 +1,19 @@
+.flags {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    vertical-align: middle;
+}
+
+.flags img {
+    display: block;
+    width: 30px;
+    height: 21px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 27%);
+}
+
+@media (max-width: 479px) {
+    .flags img { width: 25px; height: 17.5px; }
+}

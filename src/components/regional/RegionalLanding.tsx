@@ -1,3 +1,4 @@
+import { SiteFlags } from "@/components/SiteFlags";
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { COMPANY_INFO } from '@/lib/data/company';
@@ -8,7 +9,8 @@ import { municipalRecords } from '@/lib/regional-municipalities';
 import { MunicipalSolarFacts } from './MunicipalSolarFacts';
 import { RegionalEvidence, type RegionalProof } from './RegionalEvidence';
 import { localPageContent, localPageQuestions } from './local-page-content';
-import { RegionalIcon, WhatsAppIcon } from './RegionalIcons';
+import { RegionalIcon } from './RegionalIcons';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { RegionalMotion } from './RegionalMotion';
 import { RegionalProjectOptions } from './RegionalProjectOptions';
 import styles from './RegionalPage.module.css';
@@ -54,6 +56,7 @@ export function RegionalLanding({ city, service, evidence, trail }: RegionalLand
         <header className={styles.siteHeader} id="inicio-regional"><div className={`${styles.wrap} ${styles.headerInner}`}>
             <Link href="/" aria-label="DWalt Energia"><img className={styles.brand} src="/logo-branca.svg" alt="DWalt Energia" width={148} height={38} /></Link>
             <nav className={styles.desktopNav} aria-label="Navegação da página regional">{navigation}</nav>
+            <SiteFlags />
             <details className={styles.mobileMenu} data-regional-menu><summary aria-label="Abrir menu da página regional"><span /><span /></summary><nav aria-label="Menu móvel da página regional">{navigation}</nav></details>
         </div></header>
         <main>
