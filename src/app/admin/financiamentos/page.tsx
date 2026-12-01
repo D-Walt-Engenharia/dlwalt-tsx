@@ -436,6 +436,7 @@ export default function SimulacoesPage() {
                                     value={selected.status}
                                     onChange={(e) => updateStatus(e.target.value)}
                                 >
+                                    <option value="awaiting_simulation">Aguardando simulação</option>
                                     <option value="pending">Pendente</option>
                                     <option value="approved">Aprovado</option>
                                     <option value="rejected">Reprovado</option>
