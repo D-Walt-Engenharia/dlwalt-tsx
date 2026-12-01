@@ -145,6 +145,7 @@ export default function ConversationalFinancing() {
         houseNumber: form.houseNumber.trim(),
         city: form.city.trim(),
         state: form.state.trim().toUpperCase(),
+        privacyAccepted: form.privacyAccepted,
         submissionKey: submissionKeyRef.current,
       }, { timeout: 30000 });
       const receipt = getFinancingReceipt(response.data);
