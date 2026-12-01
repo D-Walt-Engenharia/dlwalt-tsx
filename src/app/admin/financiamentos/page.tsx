@@ -22,12 +22,12 @@ type CreditAnalysisType = {
     cpf: string;
     rg?: string | null;
     motherName: string;
-    birthDate: string;
+    birthDate: string | null;
     profession?: string | null;
-    monthlyIncome: number;
+    monthlyIncome: number | null;
 
     // ----- DOWN PAYMENT -----
-    hasDownPayment: boolean;
+    hasDownPayment: boolean | null;
     downPaymentValue?: number | null;
 
     // ----- ADDRESS -----
@@ -36,7 +36,7 @@ type CreditAnalysisType = {
     houseNumber: string;
     city: string;
     state: string;
-    propertyType: string;
+    propertyType: string | null;
 
     createdAt: string;
 };
@@ -77,21 +77,21 @@ export default function SimulacoesPage() {
                 CPF: i.cpf,
                 RG: i.rg || "",
                 "Nome da Mãe": i.motherName,
-                "Data de Nascimento": new Date(i.birthDate).toLocaleDateString("pt-BR"),
+                "Data de Nascimento": i.birthDate ? new Date(i.birthDate).toLocaleDateString("pt-BR") : "Não informado",
                 Telefone: i.phone,
                 Profissão: i.profession || "",
-                "Renda Mensal": i.monthlyIncome,
+                "Renda Mensal": i.monthlyIncome ?? "Não informado",
                 "Valor Conta de Luz": i.energyBillValue,
-                "Possui Entrada": i.hasDownPayment ? "Sim" : "Não",
+                "Possui Entrada": i.hasDownPayment === null ? "Não informado" : i.hasDownPayment ? "Sim" : "Não",
                 "Valor da Entrada": i.downPaymentValue ?? "",
                 CEP: i.zipcode,
                 Rua: i.street,
                 Número: i.houseNumber,
                 Cidade: i.city,
                 Estado: i.state,
-                "Tipo de Propriedade": i.propertyType === "own" ? "Própria" : "Alugada",
+                "Tipo de Propriedade": i.propertyType === "own" ? "Própria" : i.propertyType === "rented" ? "Alugada" : "Não informado",
                 "Data da Solicitação": new Date(i.createdAt).toLocaleDateString("pt-BR"),
-                Status: i.status === 'approved' ? 'Aprovado' : i.status === 'rejected' ? 'Reprovado' : 'Pendente'
+                Status: i.status === 'awaiting_simulation' ? 'Aguardando simulação' : i.status === 'approved' ? 'Aprovado' : i.status === 'rejected' ? 'Reprovado' : 'Pendente'
             }));
 
             const worksheet = XLSX.utils.json_to_sheet(excelData);
@@ -218,6 +218,7 @@ export default function SimulacoesPage() {
                         onChange={(e) => setStatus(e.target.value)}
                     >
                         <option value="all">Todos os Status</option>
+                        <option value="awaiting_simulation">Aguardando simulação</option>
                         <option value="pending">Pendente</option>
                         <option value="approved">Aprovado</option>
                         <option value="rejected">Reprovado</option>
@@ -273,7 +274,8 @@ export default function SimulacoesPage() {
                                                     item.status === 'rejected' ? 'bg-red-500/20 text-red-400' :
                                                         'bg-yellow-500/20 text-yellow-500'
                                                 }`}>
-                                                {item.status === 'approved' ? 'Aprovado' :
+                                                {item.status === 'awaiting_simulation' ? 'Aguardando simulação' :
+                                                    item.status === 'approved' ? 'Aprovado' :
                                                     item.status === 'rejected' ? 'Reprovado' : 'Pendente'}
                                             </span>
                                         </td>
@@ -363,10 +365,10 @@ export default function SimulacoesPage() {
                                     <p><span className="text-gray-500 block text-xs">CPF</span> {selected.cpf}</p>
                                     <p><span className="text-gray-500 block text-xs">RG</span> {selected.rg || "—"}</p>
                                     <p><span className="text-gray-500 block text-xs">Mãe</span> {selected.motherName}</p>
-                                    <p><span className="text-gray-500 block text-xs">Nascimento</span> {new Date(selected.birthDate).toLocaleDateString("pt-BR")}</p>
+                                    <p><span className="text-gray-500 block text-xs">Nascimento</span> {selected.birthDate ? new Date(selected.birthDate).toLocaleDateString("pt-BR") : "Não informado"}</p>
                                     <p><span className="text-gray-500 block text-xs">Telefone</span> {selected.phone}</p>
                                     <p><span className="text-gray-500 block text-xs">Profissão</span> {selected.profession || "—"}</p>
-                                    <p><span className="text-gray-500 block text-xs">Renda Mensal</span> {formatCurrency(selected.monthlyIncome)}</p>
+                                    <p><span className="text-gray-500 block text-xs">Renda Mensal</span> {selected.monthlyIncome !== null ? formatCurrency(selected.monthlyIncome) : "Não informado"}</p>
                                 </div>
                             </div>
 
@@ -376,7 +378,7 @@ export default function SimulacoesPage() {
                                     <p><span className="text-gray-500 block text-xs">CEP</span> {selected.zipcode}</p>
                                     <p><span className="text-gray-500 block text-xs">Endereço</span> {selected.street}, {selected.houseNumber}</p>
                                     <p><span className="text-gray-500 block text-xs">Cidade/UF</span> {selected.city}/{selected.state}</p>
-                                    <p><span className="text-gray-500 block text-xs">Tipo de Imóvel</span> {selected.propertyType === "own" ? "Própria" : "Alugada"}</p>
+                                    <p><span className="text-gray-500 block text-xs">Tipo de Imóvel</span> {selected.propertyType === "own" ? "Própria" : selected.propertyType === "rented" ? "Alugada" : "Não informado"}</p>
                                 </div>
 
                                 <div className="pt-4 border-t border-white/10 mt-4">
@@ -388,7 +390,7 @@ export default function SimulacoesPage() {
                                         </div>
                                         <div className="bg-white/5 p-3 rounded-lg">
                                             <span className="text-gray-500 text-xs block">Entrada</span>
-                                            <span className="font-bold text-lg">{selected.hasDownPayment ? formatCurrency(selected.downPaymentValue || 0) : "Não"}</span>
+                                            <span className="font-bold text-lg">{selected.hasDownPayment === null ? "Não informado" : selected.hasDownPayment ? formatCurrency(selected.downPaymentValue || 0) : "Não"}</span>
                                         </div>
                                     </div>
                                 </div>
