@@ -354,3 +354,48 @@
     .financing-benefits { padding-top: 25px; }
     .financing-benefits li { padding-inline: 10px; font-size: .66rem; }
 }
+
+
+/* Shared canvas for the public website. Media, controls and dialogs keep their own surfaces. */
+:root {
+    --dwalt-page-bg: #081624;
+    --dwalt-panel-edge: #344c5e;
+}
+
+body:has(header a[href="/"], #regional-page, #quote-heading, .guided-financing) {
+    background-color: var(--dwalt-page-bg);
+    --background: 210 64% 8.6%;
+}
+body :is(#dwalt-home, #regional-page, .guided-financing),
+body :is(div, main):has(> header a[href="/"]),
+body main[aria-labelledby="quote-heading"],
+body main[aria-labelledby="quote-heading"] > div,
+body :is(main, section, footer, .min-h-screen):is(.bg-black, .bg-zinc-950, .bg-gray-950, .bg-neutral-950):not(:has(a[href="/admin"])) {
+    background-color: var(--dwalt-page-bg);
+}
+body #dwalt-home > section,
+body #dwalt-home > footer,
+body #regional-page > :is(header, footer),
+body #regional-page main > :is(section, div),
+body .guided-financing,
+body .guided-financing .masthead,
+body .guided-financing #depoimentos > section,
+body .guided-financing .foot,
+body footer.bg-secondary,
+body div:has(> main #calculator-title) > main > section {
+    background-color: var(--dwalt-page-bg);
+}
+body #dwalt-home > section:not(:first-of-type),
+body #regional-page main > section:not(:first-of-type),
+body .guided-financing,
+body .guided-financing #depoimentos > section {
+    background-image: none;
+}
+body #dwalt-home > section.bg-black .mix-blend-overlay,
+body .guided-financing #depoimentos .mix-blend-overlay {
+    display: none;
+}
+body :is(#depoimentos, #dwalt-home) .bg-zinc-900\/50 {
+    background-color: var(--dwalt-page-bg);
+    border-color: var(--dwalt-panel-edge);
+}
