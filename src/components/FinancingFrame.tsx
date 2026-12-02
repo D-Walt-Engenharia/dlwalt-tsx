@@ -38,6 +38,11 @@ export default function FinancingFrame({ step, submitted, sending, children }: {
         <p className="fine-print">Análise gratuita <span aria-hidden="true">·</span> Sujeito à análise de crédito.</p>
       </section>
     </main>
+    <section aria-labelledby="sobre-dwalt" style={{ maxWidth: '62ch', margin: '0 auto', padding: '2rem 1.5rem', lineHeight: 1.6 }}>
+      <h2 id="sobre-dwalt">Sobre a DWalt Energia</h2>
+      <p style={{ marginTop: '0.75rem' }}>Nossa história começou em Ariquemes, em 2016. Hoje, com unidades também em Porto Velho e Rolim de Moura, atendemos famílias, empresas e propriedades rurais em todo o estado de Rondônia.</p>
+      <p style={{ marginTop: '0.75rem' }}>Nossa equipe de engenharia planeja o sistema de acordo com o seu consumo. Cuidamos da instalação e, depois que o sistema começa a gerar energia, você pode contar com o nosso suporte.</p>
+    </section>
     <footer className="foot"><span>DWalt Energia</span><span>Energia que vem do alto.</span></footer>
   </div>;
 }
