@@ -59,10 +59,11 @@ export function HomeMotion() {
     media.addEventListener('canplay', attemptPlay);
     media.addEventListener('pause', attemptPlay);
     media.addEventListener('ended', onEnded);
-    const timer = window.setTimeout(attemptPlay, 450);
+    window.addEventListener('pageshow', attemptPlay);
+    attemptPlay();
     return () => {
       disposed = true;
-      clearTimeout(timer);
+      window.removeEventListener('pageshow', attemptPlay);
       reveal?.disconnect();
       animations.forEach(animation => animation.cancel());
       document.removeEventListener('visibilitychange', attemptPlay);
@@ -75,6 +76,6 @@ export function HomeMotion() {
       media.pause();
     };
   }, []);
-  return <video ref={video} className={styles.motion} data-loaded={loaded ? 'true' : undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
+  return <video ref={video} className={styles.motion} data-loaded={loaded ? 'true' : undefined} autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}
     onPlaying={() => setLoaded(true)} onError={() => setLoaded(false)} />;
 }
