@@ -1,0 +1,40 @@
+import { type ReactNode } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { MessagesSquare } from 'lucide-react';
+import { SiteFlags } from '@/components/SiteFlags';
+import { COMPANY_INFO } from '@/lib/data/company';
+import { trackContact } from '@/lib/tracking';
+
+export default function FinancingFrame({ step, submitted, sending, children }: { step: number; submitted: boolean; sending: boolean; children: ReactNode }) {
+  const count = submitted || sending ? 6 : step + 1;
+  return <div className="guided-financing" data-stage={submitted || sending ? 6 : step}>
+    <header className="masthead"><div className="mast-inner">
+      <Link href="/" aria-label="Página inicial da DWalt Energia"><Image className="brand" src="/logo-branca.svg" alt="DWalt Energia" width={133} height={34} unoptimized /></Link><SiteFlags />
+    </div></header>
+    <main className="layout">
+      <section className="cover" aria-labelledby="financing-page-title">
+        <Image className="cover-photo" src="/financiamento-casa-azul.webp" alt="Casa com painéis solares no telhado ao pôr do sol" width={1279} height={720} preload unoptimized />
+        <div className="cover-copy">
+          <p className="eyebrow"><span aria-hidden="true" />Seu projeto solar começa aqui</p>
+          <h1 id="financing-page-title">Simule o financiamento da sua energia solar.</h1>
+          <p className="cover-sub">Conheça as condições para o seu projeto e receba o resultado pelo WhatsApp.</p>
+        </div>
+      </section>
+      <section className="desk" aria-label="Atendimento de simulação">
+        <div className="conversation">
+          <div className="service-line"><div className="service"><span className="agent-icon" aria-hidden="true"><MessagesSquare /></span>Atendimento DWalt</div>
+            <span className="step-count">{submitted ? 'Concluído' : sending ? 'Enviando' : count + ' de 6'}</span></div>
+          <div className="progress" role="progressbar" aria-label="Progresso do atendimento" aria-valuemin={0} aria-valuemax={6} aria-valuenow={count} aria-valuetext={submitted ? 'Pedido registrado' : 'Pergunta ' + count + ' de 6'}>
+            {Array.from({ length: 6 }, (_, i) => <i key={i} className={i < count ? 'on' : undefined} />)}
+          </div>
+          {children}
+          <div className="form-links"><Link href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</Link>
+            <a href={'https://wa.me/' + COMPANY_INFO.contact.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContact('financing_whatsapp')}>Falar com a DWalt</a></div>
+        </div>
+        <p className="fine-print">Análise gratuita <span aria-hidden="true">·</span> Sujeito à análise de crédito.</p>
+      </section>
+    </main>
+    <footer className="foot"><span>DWalt Energia</span><span>Energia que vem do alto.</span></footer>
+  </div>;
+}

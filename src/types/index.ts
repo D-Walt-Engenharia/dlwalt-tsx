@@ -58,8 +58,8 @@ export interface CreditAnalysis {
     cpf: string;
     email?: string;
     createdAt: string;
-    monthlyIncome: number;
-    propertyType: string;
+    monthlyIncome: number | null;
+    propertyType: string | null;
     city: string;
     state: string;
 }
