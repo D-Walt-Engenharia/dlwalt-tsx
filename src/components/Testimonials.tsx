@@ -6,27 +6,8 @@ import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMediaQuery } from '@/hooks/use-media-query';
 
-interface Testimonial {
-    id: number;
-    name: string;
-    location: string;
-    image: string;
-    text: string;
-    rating?: number;
-    videoUrl?: string; // YouTube Embed URL
-}
-
 import api from '@/lib/api';
-
-interface Testimonial {
-    id: number;
-    name: string;
-    location: string;
-    avatar: string; // Changed from image to match API or mapped
-    testimonial: string; // Changed from text
-    stars: number; // Changed from rating
-    url?: string; // Changed from videoUrl
-}
+import type { Testimonial } from '@/lib/constants/testimonials';
 
 // Helper function to extract YouTube ID
 const getYouTubeId = (url: string) => {
@@ -36,8 +17,8 @@ const getYouTubeId = (url: string) => {
     return (match && match[2].length === 11) ? match[2] : null;
 };
 
-export function Testimonials() {
-    const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+export function Testimonials({ heading, initialTestimonials = [] }: { heading?: string; initialTestimonials?: Testimonial[] } = {}) {
+    const [testimonials, setTestimonials] = useState<Testimonial[]>(initialTestimonials);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [expandedId, setExpandedId] = useState<number | null>(null);
     const isDesktop = useMediaQuery('(min-width: 1024px)');
@@ -56,7 +37,7 @@ export function Testimonials() {
                 } else if (data.data?.data && Array.isArray(data.data.data)) {
                     receivedData = data.data.data;
                 }
-                setTestimonials(receivedData);
+                if (receivedData.length) setTestimonials(receivedData);
             } catch (error) {
                 console.error("Failed to fetch testimonials", error);
             }
@@ -100,10 +81,10 @@ export function Testimonials() {
                         O que dizem nossos clientes
                     </div>
                     <h2 className="text-3xl md:text-5xl font-bold text-white">
-                        Histórias de quem já <br />
+                        {heading ?? <>Histórias de quem já <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-300">
                             gera a própria energia
-                        </span>
+                        </span></>}
                     </h2>
                 </div>
 
@@ -137,19 +118,19 @@ export function Testimonials() {
                                             {t.url && (
                                                 <Dialog>
                                                     <DialogTrigger asChild>
-                                                        <div className="w-full aspect-video rounded-xl bg-zinc-800 mb-6 relative overflow-hidden cursor-pointer group/video border border-white/5">
+                                                        <button type="button" aria-label={`Assistir ao depoimento de ${t.name}`} className="w-full aspect-video rounded-xl bg-zinc-800 mb-6 relative overflow-hidden cursor-pointer group/video border border-white/5">
                                                             <div className="absolute inset-0 bg-black/40 group-hover/video:bg-black/20 transition-colors z-10" />
                                                             <img
                                                                 src={thumbnailUrl}
                                                                 className="w-full h-full object-cover opacity-60"
-                                                                alt="Thumbnail do depoimento"
+                                                                loading="lazy" decoding="async" alt=""
                                                             />
                                                             <div className="absolute inset-0 flex items-center justify-center z-20">
                                                                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/30 group-hover/video:scale-110 transition-transform">
                                                                     <Play className="w-5 h-5 text-black fill-black ml-1" />
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                        </button>
                                                     </DialogTrigger>
                                                     <DialogContent className="bg-black border-zinc-800 p-0 overflow-hidden max-w-4xl aspect-video">
                                                         <DialogTitle className="sr-only">Depoimento de {t.name}</DialogTitle>
