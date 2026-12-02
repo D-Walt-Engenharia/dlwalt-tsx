@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { isAxiosError } from 'axios';
 import api from '@/lib/api';
 import { formatMoneyBRL, getFinancingReceipt, moneyDraftToApiValue, sanitizeMoneyDraft } from '@/lib/financing';
-import { trackConfirmedAnalyticsLead } from '@/lib/analytics';
+import { GA4_MEASUREMENT_ID, trackConfirmedAnalyticsLead } from '@/lib/analytics';
+import { createFinancingFunnelTracker } from '@/lib/financing-funnel';
 import { initializeFinancingPixel, trackFinancingLead } from '@/lib/financing-meta-pixel';
 import { trackFinancingRegistration } from '@/lib/financing-tracking';
 import { initialConversation, normalizePhone, normalizeCpf, validateConversationStep, type ConversationalForm } from '@/lib/conversational-financing';
@@ -32,13 +33,6 @@ function newSubmissionKey() {
   return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join('-');
 }
 
-function stepEvent(name: string, step: number) {
-  try {
-    const w = window as Window & { gtag?: (...args: unknown[]) => void };
-    w.gtag?.('event', name, { step_number: step + 1 });
-  } catch { /* Measurement is optional. */ }
-}
-
 export default function ConversationalFinancing() {
   const [form, setForm] = useState<ConversationalForm>({ ...initialConversation });
   const [step, setStep] = useState(0);
@@ -51,8 +45,11 @@ export default function ConversationalFinancing() {
   const [retry, setRetry] = useState(false);
   const key = useRef('');
   const inFlight = useRef(false);
-  const started = useRef(false);
-  const visited = useRef(new Set<number>());
+  const conversionEventId = useRef('');
+  const [funnel] = useState(() => createFinancingFunnelTracker((name, params) => {
+    const browser = window as Window & { gtag?: (...args: unknown[]) => void };
+    browser.gtag?.('event', name, { ...params, send_to: GA4_MEASUREMENT_ID });
+  }));
   const heading = useRef<HTMLHeadingElement>(null);
   const touched = useRef(false);
   const firstName = form.fullName.trim().split(/\s+/)[0] || '';
@@ -71,12 +68,12 @@ export default function ConversationalFinancing() {
   }
   useEffect(() => { initializeFinancingPixel(); }, []);
   useEffect(() => {
-    if (!visited.current.has(step)) { visited.current.add(step); stepEvent('financing_conversation_step', step); }
+    funnel.view(step);
     if (!touched.current) return;
     const target = receipt ? document.getElementById('financing-success-heading') : sending ? document.getElementById('financing-loading-heading') : heading.current;
     target?.focus({ preventScroll: true });
     if (window.matchMedia('(max-width: 840px)').matches) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [step, receipt, sending]);
+  }, [funnel, step, receipt, sending]);
   useEffect(() => {
     const cep = form.zipcode;
     if (cep.length !== 8) return;
@@ -95,35 +92,53 @@ export default function ConversationalFinancing() {
         setForm(current => current.zipcode === cep ? { ...current, ...result } : current);
         const complete = !!(result.street && result.city && result.state);
         setEditingAddress(!complete); setCepState(complete ? 'found' : 'manual');
+        if (!complete) funnel.error(3, 'cep_address_incomplete');
       } catch {
-        if (active) { setEditingAddress(true); setCepState('manual'); }
+        if (active) {
+          setEditingAddress(true); setCepState('manual');
+          funnel.error(3, 'cep_lookup_failed');
+        }
       } finally { window.clearTimeout(timer); }
     })();
     return () => { active = false; controller.abort(); window.clearTimeout(timer); };
-  }, [form.zipcode]);
+  }, [form.zipcode, funnel]);
 
   async function submit() {
     if (inFlight.current || receipt) return;
     inFlight.current = true; setSending(true); setRetry(false); setError('');
     const since = performance.now();
+    let receiptMissing = false;
     try {
       const submissionKey = key.current || (key.current = newSubmissionKey());
+      funnel.attempt();
       const response = await api.post('/financial/conversational-lead', {
         ...form, fullName: form.fullName.trim(), phone: normalizePhone(form.phone), cpf: normalizeCpf(form.cpf),
         energyBillValue: moneyDraftToApiValue(form.energyBillValue), submissionKey, flowVersion: 2,
       }, { timeout: 30000 });
       const saved = getFinancingReceipt(response.data);
-      if (!saved) throw new Error('Registro sem confirmação');
+      if (!saved) {
+        receiptMissing = true;
+        throw new Error('Registro sem confirmação');
+      }
       // Show a complete sweep even on a fast response. Reduced-motion visitors can proceed immediately.
       const wait = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700 - (performance.now() - since);
       if (wait > 0) await new Promise(resolve => window.setTimeout(resolve, wait));
       setReceipt(saved.registrationId);
-      for (const track of [trackConfirmedAnalyticsLead, trackFinancingLead, trackFinancingRegistration]) {
-        try { track(saved.registrationId); } catch { /* A confirmed submission always succeeds independently of measurement. */ }
-      }
+      funnel.confirmed();
+      // Deduplicate this request with an independent random measurement ID,
+      // not the customer's CRM record/protocol or any form answer.
+      try {
+        const eventId = conversionEventId.current || (conversionEventId.current = newSubmissionKey());
+        for (const track of [trackConfirmedAnalyticsLead, trackFinancingLead, trackFinancingRegistration]) {
+          try { track(eventId); } catch { /* Optional measurement; retrying must not be required. */ }
+        }
+      } catch { /* A confirmed submission succeeds independently of measurement. */ }
     } catch (cause) {
       const status = isAxiosError(cause) ? cause.response?.status : undefined;
       const message = isAxiosError(cause) ? cause.response?.data?.message : undefined;
+      const timedOut = isAxiosError(cause) && (cause.code === 'ECONNABORTED' || cause.code === 'ETIMEDOUT');
+      funnel.error(5, receiptMissing ? 'request_unconfirmed' : timedOut ? 'request_timeout' :
+        status === 400 || status === 409 ? 'request_rejected' : 'request_failed');
       setError((status === 400 || status === 409) && typeof message === 'string' ? message : 'Não conseguimos confirmar o envio. Tente novamente ou fale com a DWalt. Suas respostas continuam aqui.');
       setRetry(true);
     } finally { inFlight.current = false; setSending(false); }
@@ -132,8 +147,10 @@ export default function ConversationalFinancing() {
     e.preventDefault();
     if (inFlight.current || receipt || (step === 3 && cepState === 'searching')) return;
     touched.current = true;
+    funnel.start();
     const problem = validateConversationStep(step, form);
-    if (problem) { setError(problem); stepEvent('financing_invalid_step', step); return; }
+    if (problem) { setError(problem); funnel.invalid(step); return; }
+    funnel.advance(step);
     if (step === 5) { void submit(); return; }
     setBackwards(false); setError(''); setStep(step + 1);
   }
@@ -149,7 +166,7 @@ export default function ConversationalFinancing() {
   }
   return <FinancingFrame step={step} sending={sending} submitted={!!receipt}>
     {receipt ? <FinancingSuccess name={firstName} phone={maskPhone(form.phone)} protocol={receipt} /> : sending ? <FinancingSending /> :
-      <form onSubmit={next} noValidate onChangeCapture={() => { if (!started.current) { started.current = true; stepEvent('financing_form_start', 0); } }}>
+      <form onSubmit={next} noValidate onChangeCapture={funnel.start}>
         <div key={step} className={'step-body ' + (backwards ? 'move-back' : 'move-forward')}>
           {greet && <p className="greeting">{greet}</p>}
           <h2 id="financing-question" ref={heading} tabIndex={-1}>{titles[step]}</h2>
