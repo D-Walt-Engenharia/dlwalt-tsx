@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { MessagesSquare } from 'lucide-react';
 import { SiteFlags } from '@/components/SiteFlags';
 import { COMPANY_INFO } from '@/lib/data/company';
+import { TESTIMONIALS } from '@/lib/constants/testimonials';
 import { trackContact } from '@/lib/tracking';
 
 export default function FinancingFrame({ step, submitted, sending, children }: { step: number; submitted: boolean; sending: boolean; children: ReactNode }) {
@@ -40,8 +41,19 @@ export default function FinancingFrame({ step, submitted, sending, children }: {
     </main>
     <section aria-labelledby="sobre-dwalt" style={{ maxWidth: '62ch', margin: '0 auto', padding: '2rem 1.5rem', lineHeight: 1.6 }}>
       <h2 id="sobre-dwalt">Sobre a DWalt Energia</h2>
-      <p style={{ marginTop: '0.75rem' }}>Nossa história começou em Ariquemes, em 2016. Hoje, com unidades também em Porto Velho e Rolim de Moura, atendemos famílias, empresas e propriedades rurais em todo o estado de Rondônia.</p>
+      <p style={{ marginTop: '0.75rem' }}>A DWalt Energia tem mais de dez anos de história. Mais de três mil clientes já confiaram em nossos serviços. Atendemos famílias, empresas e propriedades rurais em todo o estado de Rondônia.</p>
       <p style={{ marginTop: '0.75rem' }}>Nossa equipe de engenharia planeja o sistema de acordo com o seu consumo. Cuidamos da instalação e, depois que o sistema começa a gerar energia, você pode contar com o nosso suporte.</p>
+    </section>
+    <section aria-labelledby="depoimentos" style={{ maxWidth: '62ch', margin: '0 auto', padding: '0 1.5rem 2rem', lineHeight: 1.6 }}>
+      <h2 id="depoimentos">Clientes que confiaram no nosso trabalho</h2>
+      <ul style={{ listStyle: 'none', padding: 0 }}>
+        {TESTIMONIALS.map(({ id, name, location, url }) => url && (
+          <li key={id} style={{ padding: '1rem 0', borderBottom: '1px solid currentColor' }}>
+            <strong>{name}</strong> · {location}
+            <div><a href={url.replace('/embed/', '/watch?v=')} target="_blank" rel="noopener noreferrer" aria-label={'Assistir ao relato de ' + name} style={{ textDecoration: 'underline', display: 'inline-block', padding: '0.5rem 0' }}>Assistir ao relato</a></div>
+          </li>
+        ))}
+      </ul>
     </section>
     <footer className="foot"><span>DWalt Energia</span><span>Energia que vem do alto.</span></footer>
   </div>;
