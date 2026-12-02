@@ -14,7 +14,7 @@ export default function FinancingFrame({ step, submitted, sending, children }: {
     </div></header>
     <main className="layout">
       <section className="cover" aria-labelledby="financing-page-title">
-        <Image className="cover-photo" src="/financiamento-casa-azul.webp" alt="Casa com painéis solares no telhado ao pôr do sol" width={1279} height={720} preload unoptimized />
+        <Image className="cover-photo" src="/capa-solar-entardecer.webp" alt="Casa com painéis solares no telhado ao pôr do sol" width={1200} height={800} preload unoptimized />
         <div className="cover-copy">
           <p className="eyebrow"><span aria-hidden="true" />Seu projeto solar começa aqui</p>
           <h1 id="financing-page-title">Simule o financiamento da sua energia solar.</h1>
