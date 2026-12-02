@@ -9,7 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Eye, Pencil, Trash, FileSpreadsheet, Search, RefreshCw, ChevronLeft, ChevronRight, X, Phone } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 
+import FinancingDocuments, { type FinancingDocument } from "@/components/FinancingDocuments";
+
 type CreditAnalysisType = {
+    district?: string | null;
+    requestedDocuments?: FinancingDocument[] | null;
     id: number;
     status: string;
 
@@ -21,7 +25,7 @@ type CreditAnalysisType = {
     phone: string;
     cpf: string;
     rg?: string | null;
-    motherName: string;
+    motherName: string | null;
     birthDate: string | null;
     profession?: string | null;
     monthlyIncome: number | null;
@@ -75,9 +79,12 @@ export default function SimulacoesPage() {
             const excelData = registros.map((i: CreditAnalysisType) => ({
                 Nome: i.fullName,
                 CPF: i.cpf,
+                Bairro: i.district || "",
+                "Documentos pendentes": (i.requestedDocuments || []).filter(d => !d.received).map(d => d.name).join(", "),
+                "Documentos recebidos": (i.requestedDocuments || []).filter(d => d.received).map(d => d.name).join(", "),
                 RG: i.rg || "",
-                "Nome da Mãe": i.motherName,
-                "Data de Nascimento": i.birthDate ? new Date(i.birthDate).toLocaleDateString("pt-BR") : "Não informado",
+                "Nome da Mãe": i.motherName || "",
+                "Data de Nascimento": i.birthDate ? i.birthDate.slice(0, 10).split("-").reverse().join("/") : "Não informado",
                 Telefone: i.phone,
                 Profissão: i.profession || "",
                 "Renda Mensal": i.monthlyIncome ?? "Não informado",
@@ -91,7 +98,7 @@ export default function SimulacoesPage() {
                 Estado: i.state,
                 "Tipo de Propriedade": i.propertyType === "own" ? "Própria" : i.propertyType === "rented" ? "Alugada" : "Não informado",
                 "Data da Solicitação": new Date(i.createdAt).toLocaleDateString("pt-BR"),
-                Status: i.status === 'awaiting_simulation' ? 'Aguardando simulação' : i.status === 'approved' ? 'Aprovado' : i.status === 'rejected' ? 'Reprovado' : 'Pendente'
+                Status: i.status === 'awaiting_simulation' ? 'Aguardando análise' : i.status === 'approved' ? 'Aprovado' : i.status === 'rejected' ? 'Reprovado' : 'Pendente'
             }));
 
             const worksheet = XLSX.utils.json_to_sheet(excelData);
@@ -218,7 +225,7 @@ export default function SimulacoesPage() {
                         onChange={(e) => setStatus(e.target.value)}
                     >
                         <option value="all">Todos os Status</option>
-                        <option value="awaiting_simulation">Aguardando simulação</option>
+                        <option value="awaiting_simulation">Aguardando análise</option>
                         <option value="pending">Pendente</option>
                         <option value="approved">Aprovado</option>
                         <option value="rejected">Reprovado</option>
@@ -274,7 +281,7 @@ export default function SimulacoesPage() {
                                                     item.status === 'rejected' ? 'bg-red-500/20 text-red-400' :
                                                         'bg-yellow-500/20 text-yellow-500'
                                                 }`}>
-                                                {item.status === 'awaiting_simulation' ? 'Aguardando simulação' :
+                                                {item.status === 'awaiting_simulation' ? 'Aguardando análise' :
                                                     item.status === 'approved' ? 'Aprovado' :
                                                     item.status === 'rejected' ? 'Reprovado' : 'Pendente'}
                                             </span>
@@ -357,6 +364,17 @@ export default function SimulacoesPage() {
                             </button>
                         </div>
 
+                        {selected.status === "awaiting_simulation" && (
+                            <p className="mb-4 text-sm text-gray-300">
+                                <strong className="block">Dados a complementar conforme a financeira</strong>
+                                {[!selected.birthDate && "nascimento", selected.monthlyIncome == null && "renda", !selected.propertyType && "situação do imóvel", selected.hasDownPayment == null && "entrada"].filter(Boolean).join(", ") || "nenhum"}
+                            </p>
+                        )}
+                        <FinancingDocuments key={selected.id} id={selected.id} documents={selected.requestedDocuments || []}
+                            onSaved={(id, requestedDocuments) => {
+                                setSelected(current => current?.id === id ? { ...current, requestedDocuments } : current);
+                                setCreditAnalysis(current => current.map(item => item.id === id ? { ...item, requestedDocuments } : item));
+                            }} />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                             <div className="space-y-4">
                                 <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider">Dados Pessoais</h4>
@@ -364,8 +382,8 @@ export default function SimulacoesPage() {
                                     <p><span className="text-gray-500 block text-xs">Nome</span> {selected.fullName}</p>
                                     <p><span className="text-gray-500 block text-xs">CPF</span> {selected.cpf}</p>
                                     <p><span className="text-gray-500 block text-xs">RG</span> {selected.rg || "—"}</p>
-                                    <p><span className="text-gray-500 block text-xs">Mãe</span> {selected.motherName}</p>
-                                    <p><span className="text-gray-500 block text-xs">Nascimento</span> {selected.birthDate ? new Date(selected.birthDate).toLocaleDateString("pt-BR") : "Não informado"}</p>
+                                    <p><span className="text-gray-500 block text-xs">Mãe</span> {selected.motherName || "Não informado"}</p>
+                                    <p><span className="text-gray-500 block text-xs">Nascimento</span> {selected.birthDate ? selected.birthDate.slice(0, 10).split("-").reverse().join("/") : "Não informado"}</p>
                                     <p><span className="text-gray-500 block text-xs">Telefone</span> {selected.phone}</p>
                                     <p><span className="text-gray-500 block text-xs">Profissão</span> {selected.profession || "—"}</p>
                                     <p><span className="text-gray-500 block text-xs">Renda Mensal</span> {selected.monthlyIncome !== null ? formatCurrency(selected.monthlyIncome) : "Não informado"}</p>
@@ -376,7 +394,7 @@ export default function SimulacoesPage() {
                                 <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider">Localização & Imóvel</h4>
                                 <div className="space-y-2 text-sm text-gray-300">
                                     <p><span className="text-gray-500 block text-xs">CEP</span> {selected.zipcode}</p>
-                                    <p><span className="text-gray-500 block text-xs">Endereço</span> {selected.street}, {selected.houseNumber}</p>
+                                    <p><span className="text-gray-500 block text-xs">Endereço</span> {[selected.street, selected.houseNumber, selected.district].filter(Boolean).join(", ") || "Não informado"}</p>
                                     <p><span className="text-gray-500 block text-xs">Cidade/UF</span> {selected.city}/{selected.state}</p>
                                     <p><span className="text-gray-500 block text-xs">Tipo de Imóvel</span> {selected.propertyType === "own" ? "Própria" : selected.propertyType === "rented" ? "Alugada" : "Não informado"}</p>
                                 </div>
@@ -436,7 +454,7 @@ export default function SimulacoesPage() {
                                     value={selected.status}
                                     onChange={(e) => updateStatus(e.target.value)}
                                 >
-                                    <option value="awaiting_simulation">Aguardando simulação</option>
+                                    <option value="awaiting_simulation">Aguardando análise</option>
                                     <option value="pending">Pendente</option>
                                     <option value="approved">Aprovado</option>
                                     <option value="rejected">Reprovado</option>

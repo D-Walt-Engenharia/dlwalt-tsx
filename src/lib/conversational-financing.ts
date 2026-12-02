@@ -5,6 +5,7 @@ export interface ConversationalForm {
   phone: string;
   zipcode: string;
   street: string;
+  district: string;
   houseNumber: string;
   city: string;
   state: string;
@@ -13,7 +14,7 @@ export interface ConversationalForm {
 }
 
 export const initialConversation: ConversationalForm = {
-  energyBillValue: '', fullName: '', phone: '', zipcode: '', street: '',
+  energyBillValue: '', fullName: '', phone: '', zipcode: '', street: '', district: '',
   houseNumber: '', city: '', state: '', cpf: '', privacyAccepted: false,
 };
 
@@ -49,12 +50,12 @@ export function validateConversationStep(step: number, form: ConversationalForm)
       if (form.zipcode.replace(/\D/g, '').length !== 8) return 'Confira os 8 números do CEP.';
       break;
     case 4:
-      if (!form.city.trim() || !STATES.has(form.state.toUpperCase())) return 'Confirme sua cidade e seu estado.';
+      if (!form.street.trim()) return 'Informe a rua, linha rural ou referência do imóvel.';
+      if (!form.houseNumber.trim()) return 'Informe o número ou escolha Imóvel sem número.';
+      if (form.city.trim().length < 2 || !STATES.has(form.state.trim().toUpperCase())) return 'Confirme sua cidade e seu estado.';
       break;
     case 5:
       if (!cpfIsValid(form.cpf)) return 'Confira os 11 dígitos do CPF.';
-      break;
-    case 6:
       if (!form.privacyAccepted) return 'Confirme que leu as informações sobre o uso dos seus dados.';
       break;
   }

@@ -251,7 +251,7 @@ export default function AdminDashboard() {
                                                 sim.status === 'rejected' ? 'bg-red-500/20 text-red-400' :
                                                     'bg-yellow-500/20 text-yellow-500'
                                                 }`}>
-                                                {sim.status === 'awaiting_simulation' ? 'Aguardando simulação' :
+                                                {sim.status === 'awaiting_simulation' ? 'Aguardando análise' :
                                                     sim.status === 'approved' ? 'Aprovado' :
                                                     sim.status === 'rejected' ? 'Reprovado' : 'Pendente'}
                                             </span>
