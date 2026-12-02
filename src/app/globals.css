@@ -399,3 +399,8 @@ body :is(#depoimentos, #dwalt-home) .bg-zinc-900\/50 {
     background-color: var(--dwalt-page-bg);
     border-color: var(--dwalt-panel-edge);
 }
+
+/* The home overview and contact sections also define route-specific backgrounds. */
+body #dwalt-home > :is(#about, #services, #contact) {
+    background: var(--dwalt-page-bg) !important;
+}
