@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import styles from './HomePremium.module.css';
-const clip = '/api/home-animation?v=modelo01-v2';
+const clip = '/api/home-animation?v=modelo01-loop-v3';
 
 export function HomeMotion() {
   const video = useRef<HTMLVideoElement>(null);
