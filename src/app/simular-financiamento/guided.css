@@ -156,3 +156,32 @@
 .guided-financing .send-state small { color: var(--muted); font-size: .85rem; }
 .guided-financing .primary { text-decoration: none; }
 .guided-financing .lookup-note { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+
+
+.guided-financing .company-intro {
+  width: min(100%, 37rem);
+  margin-inline: auto;
+  padding: 1rem clamp(1.25rem, 7.2vw, 1.75rem) 0;
+}
+.guided-financing .company-intro h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5625rem, 3vw, 2rem);
+  line-height: 1.2;
+  text-align: center;
+}
+.guided-financing .company-intro p {
+  color: #e1e9ef;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: start;
+  word-spacing: normal;
+  hyphens: none;
+}
+.guided-financing .company-intro p + p { margin-top: .875rem; }
+.guided-financing .company-intro::after {
+  content: "";
+  display: block;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid #284050;
+}
+.guided-financing #depoimentos > section { padding-top: 1rem; }

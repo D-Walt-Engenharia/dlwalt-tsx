@@ -40,11 +40,11 @@ export default function FinancingFrame({ step, submitted, sending, children }: {
         <p className="fine-print">Análise gratuita <span aria-hidden="true">·</span> Sujeito à análise de crédito.</p>
       </section>
     </main>
-    <section aria-labelledby="sobre-dwalt" style={{ maxWidth: '62ch', margin: '0 auto', padding: '2rem 1.5rem', lineHeight: 1.6 }}>
+    <section className="company-intro" aria-labelledby="sobre-dwalt">
       <h2 id="sobre-dwalt">Sobre a DWalt Energia</h2>
-      <p style={{ marginTop: '0.75rem' }}>Há 10 anos, a DWalt Energia ajuda famílias e empresas em todo o estado de Rondônia a gerar a própria energia. Mais de 3 mil clientes já confiaram na nossa equipe, que cuida do projeto, da instalação e do suporte.</p>
-      <p style={{ marginTop: '0.75rem' }}>Com o financiamento solar, a economia na conta de luz pode ajudar a pagar a parcela de um sistema que é seu. <strong>Quer saber se vale a pena no seu caso?</strong></p>
-      <p style={{ marginTop: '0.75rem' }}>Comece pelo valor médio da sua conta de luz. Ao concluir a simulação, você recebe pelo WhatsApp as condições para o seu projeto.</p>
+      <p>Há 10 anos, a DWalt Energia ajuda famílias e empresas em todo o estado de Rondônia a gerar a própria energia. Mais de 3 mil clientes já confiaram na nossa equipe, que cuida do projeto, da instalação e do suporte.</p>
+      <p>Com o financiamento solar, a economia na conta de luz pode ajudar a pagar a parcela de um sistema que é seu. <strong>Quer saber se vale a pena no seu caso?</strong></p>
+      <p>Comece pelo valor médio da sua conta de luz. Ao concluir a simulação, você recebe pelo WhatsApp as condições para o seu projeto.</p>
     </section>
     <div id="depoimentos">
       <Testimonials heading="Clientes que confiaram no nosso trabalho" initialTestimonials={TESTIMONIALS} />
