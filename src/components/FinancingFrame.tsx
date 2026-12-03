@@ -1,12 +1,46 @@
-import { type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MessagesSquare } from 'lucide-react';
 import { SiteFlags } from '@/components/SiteFlags';
 import { COMPANY_INFO } from '@/lib/data/company';
-import { Testimonials } from '@/components/Testimonials';
-import { TESTIMONIALS } from '@/lib/constants/testimonials';
 import { trackContact } from '@/lib/tracking';
+
+const TestimonialsContent = lazy(async () => {
+  const [{ Testimonials }, { TESTIMONIALS }] = await Promise.all([
+    import('@/components/Testimonials'),
+    import('@/lib/constants/testimonials'),
+  ]);
+  return { default: () => <Testimonials heading="Clientes que confiaram no nosso trabalho" initialTestimonials={TESTIMONIALS} /> };
+});
+
+function FinancingTestimonials() {
+  const section = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+
+  useEffect(() => {
+    if (!section.current) return;
+    if (!('IntersectionObserver' in window)) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setNearby(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '160px 0px' });
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const placeholder = <div aria-busy="true" style={{ minHeight: 440, textAlign: 'center', padding: '2rem 1rem' }}>
+    <h2>Clientes que confiaram no nosso trabalho</h2>
+  </div>;
+  return <div id="depoimentos" ref={section}>
+    {nearby ? <Suspense fallback={placeholder}><TestimonialsContent /></Suspense> : placeholder}
+  </div>;
+}
 
 export default function FinancingFrame({ step, submitted, sending, children }: { step: number; submitted: boolean; sending: boolean; children: ReactNode }) {
   const count = submitted || sending ? 6 : step + 1;
@@ -46,9 +80,7 @@ export default function FinancingFrame({ step, submitted, sending, children }: {
       <p>Com o financiamento solar, a economia na conta de luz pode ajudar a pagar a parcela de um sistema que é seu. <strong>Quer saber se vale a pena no seu caso?</strong></p>
       <p>Comece pelo valor médio da sua conta de luz. Ao concluir a simulação, você recebe pelo WhatsApp as condições para o seu projeto.</p>
     </section>
-    <div id="depoimentos">
-      <Testimonials heading="Clientes que confiaram no nosso trabalho" initialTestimonials={TESTIMONIALS} />
-    </div>
+    <FinancingTestimonials />
     <footer className="foot"><span>DWalt Energia</span><span>Energia que vem do alto.</span></footer>
   </div>;
 }
