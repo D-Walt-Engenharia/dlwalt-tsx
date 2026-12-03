@@ -156,3 +156,35 @@
 .guided-financing .send-state small { color: var(--muted); font-size: .85rem; }
 .guided-financing .primary { text-decoration: none; }
 .guided-financing .lookup-note { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+
+
+/* Company introduction below the simulator. */
+.guided-financing section[aria-labelledby="sobre-dwalt"] {
+  width: 100%;
+  max-width: 35rem !important;
+  padding: 26px 25px 18px !important;
+}
+.guided-financing #sobre-dwalt {
+  margin: 0 0 20px;
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -.8px;
+  text-align: center;
+}
+.guided-financing #sobre-dwalt::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin: 11px auto 0;
+  background: #46b7ff;
+}
+.guided-financing section[aria-labelledby="sobre-dwalt"] p {
+  margin: 0 0 15px !important;
+  color: #dbe5ef;
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
