@@ -7,9 +7,10 @@ import * as XLSX from "xlsx";
 import { saveAs } from "file-saver";
 import { Button } from "@/components/ui/button";
 import { Eye, Pencil, Trash, FileSpreadsheet, Search, RefreshCw, ChevronLeft, ChevronRight, X, Phone } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatCurrency } from "@/lib/utils";
 
-import FinancingDocuments, { type FinancingDocument } from "@/components/FinancingDocuments";
+import type { FinancingDocument } from "@/components/FinancingDocuments";
 
 type CreditAnalysisType = {
     district?: string | null;
@@ -352,70 +353,61 @@ export default function SimulacoesPage() {
 
             {/* ------------------ MODAL VER (Custom Styles) ------------------ */}
             {showViewModal && selected && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-                    <div className="w-full max-w-3xl bg-zinc-900 border border-white/10 rounded-2xl p-6 shadow-2xl animate-in fade-in zoom-in duration-200 max-h-[90vh] overflow-y-auto">
-                        <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
-                            <div>
-                                <h5 className="text-xl font-bold">Detalhes da Simulação</h5>
-                                <p className="text-sm text-gray-400">Informações completas do cliente.</p>
-                            </div>
-                            <button onClick={() => setShowViewModal(false)} className="text-gray-400 hover:text-white transition-colors">
-                                <X className="w-5 h-5" />
-                            </button>
+                <Dialog open={showViewModal} onOpenChange={setShowViewModal}>
+                    <DialogContent data-lenis-prevent className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl flex-col gap-0 overflow-hidden rounded-2xl border-white/10 bg-zinc-900 p-0 text-white">
+                        <div className="shrink-0 border-b border-white/10 px-4 py-4 pr-12 sm:px-6">
+                            <DialogTitle className="text-xl font-bold">Detalhes da Simulação</DialogTitle>
+                            <DialogDescription className="text-gray-400">Informações completas do cliente.</DialogDescription>
                         </div>
-
-                        {selected.status === "awaiting_simulation" && (
-                            <p className="mb-4 text-sm text-gray-300">
-                                <strong className="block">Dados a complementar conforme a financeira</strong>
-                                {[!selected.birthDate && "nascimento", selected.monthlyIncome == null && "renda", !selected.propertyType && "situação do imóvel", selected.hasDownPayment == null && "entrada"].filter(Boolean).join(", ") || "nenhum"}
-                            </p>
-                        )}
-                        <FinancingDocuments key={selected.id} id={selected.id} documents={selected.requestedDocuments || []}
-                            onSaved={(id, requestedDocuments) => {
-                                setSelected(current => current?.id === id ? { ...current, requestedDocuments } : current);
-                                setCreditAnalysis(current => current.map(item => item.id === id ? { ...item, requestedDocuments } : item));
-                            }} />
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                            <div className="space-y-4">
-                                <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider">Dados Pessoais</h4>
-                                <div className="space-y-2 text-sm text-gray-300">
-                                    <p><span className="text-gray-500 block text-xs">Nome</span> {selected.fullName}</p>
-                                    <p><span className="text-gray-500 block text-xs">CPF</span> {selected.cpf}</p>
-                                    <p><span className="text-gray-500 block text-xs">RG</span> {selected.rg || "—"}</p>
-                                    <p><span className="text-gray-500 block text-xs">Mãe</span> {selected.motherName || "Não informado"}</p>
-                                    <p><span className="text-gray-500 block text-xs">Nascimento</span> {selected.birthDate ? selected.birthDate.slice(0, 10).split("-").reverse().join("/") : "Não informado"}</p>
-                                    <p><span className="text-gray-500 block text-xs">Telefone</span> {selected.phone}</p>
-                                    <p><span className="text-gray-500 block text-xs">Profissão</span> {selected.profession || "—"}</p>
-                                    <p><span className="text-gray-500 block text-xs">Renda Mensal</span> {selected.monthlyIncome !== null ? formatCurrency(selected.monthlyIncome) : "Não informado"}</p>
-                                </div>
-                            </div>
-
-                            <div className="space-y-4">
-                                <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider">Localização & Imóvel</h4>
-                                <div className="space-y-2 text-sm text-gray-300">
-                                    <p><span className="text-gray-500 block text-xs">CEP</span> {selected.zipcode}</p>
-                                    <p><span className="text-gray-500 block text-xs">Endereço</span> {[selected.street, selected.houseNumber, selected.district].filter(Boolean).join(", ") || "Não informado"}</p>
-                                    <p><span className="text-gray-500 block text-xs">Cidade/UF</span> {selected.city}/{selected.state}</p>
-                                    <p><span className="text-gray-500 block text-xs">Tipo de Imóvel</span> {selected.propertyType === "own" ? "Própria" : selected.propertyType === "rented" ? "Alugada" : "Não informado"}</p>
+                        <div tabIndex={0} role="region" aria-label="Dados da simulação" className="min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6">
+                            {selected.status === "awaiting_simulation" && (
+                                <p className="mb-4 text-sm text-gray-300">
+                                    <strong className="block">Dados a complementar conforme a financeira</strong>
+                                    {[!selected.birthDate && "nascimento", selected.monthlyIncome == null && "renda", !selected.propertyType && "situação do imóvel", selected.hasDownPayment == null && "entrada"].filter(Boolean).join(", ") || "nenhum"}
+                                </p>
+                            )}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="space-y-4">
+                                    <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider">Dados Pessoais</h4>
+                                    <div className="space-y-2 text-sm text-gray-300">
+                                        <p><span className="text-gray-500 block text-xs">Nome</span> {selected.fullName}</p>
+                                        <p><span className="text-gray-500 block text-xs">CPF</span> {selected.cpf}</p>
+                                        <p><span className="text-gray-500 block text-xs">RG</span> {selected.rg || "—"}</p>
+                                        <p><span className="text-gray-500 block text-xs">Mãe</span> {selected.motherName || "Não informado"}</p>
+                                        <p><span className="text-gray-500 block text-xs">Nascimento</span> {selected.birthDate ? selected.birthDate.slice(0, 10).split("-").reverse().join("/") : "Não informado"}</p>
+                                        <p><span className="text-gray-500 block text-xs">Telefone</span> {selected.phone}</p>
+                                        <p><span className="text-gray-500 block text-xs">Profissão</span> {selected.profession || "—"}</p>
+                                        <p><span className="text-gray-500 block text-xs">Renda Mensal</span> {selected.monthlyIncome !== null ? formatCurrency(selected.monthlyIncome) : "Não informado"}</p>
+                                    </div>
                                 </div>
 
-                                <div className="pt-4 border-t border-white/10 mt-4">
-                                    <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider mb-3">Financeiro</h4>
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div className="bg-white/5 p-3 rounded-lg">
-                                            <span className="text-gray-500 text-xs block">Conta de Luz</span>
-                                            <span className="font-bold text-lg">{formatCurrency(selected.energyBillValue)}</span>
-                                        </div>
-                                        <div className="bg-white/5 p-3 rounded-lg">
-                                            <span className="text-gray-500 text-xs block">Entrada</span>
-                                            <span className="font-bold text-lg">{selected.hasDownPayment === null ? "Não informado" : selected.hasDownPayment ? formatCurrency(selected.downPaymentValue || 0) : "Não"}</span>
+                                <div className="space-y-4">
+                                    <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider">Localização & Imóvel</h4>
+                                    <div className="space-y-2 text-sm text-gray-300">
+                                        <p><span className="text-gray-500 block text-xs">CEP</span> {selected.zipcode}</p>
+                                        <p><span className="text-gray-500 block text-xs">Endereço</span> {[selected.street, selected.houseNumber, selected.district].filter(Boolean).join(", ") || "Não informado"}</p>
+                                        <p><span className="text-gray-500 block text-xs">Cidade/UF</span> {selected.city}/{selected.state}</p>
+                                        <p><span className="text-gray-500 block text-xs">Tipo de Imóvel</span> {selected.propertyType === "own" ? "Própria" : selected.propertyType === "rented" ? "Alugada" : "Não informado"}</p>
+                                    </div>
+
+                                    <div className="pt-4 border-t border-white/10 mt-4">
+                                        <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider mb-3">Financeiro</h4>
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div className="bg-white/5 p-3 rounded-lg">
+                                                <span className="text-gray-500 text-xs block">Conta de Luz</span>
+                                                <span className="font-bold text-lg">{formatCurrency(selected.energyBillValue)}</span>
+                                            </div>
+                                            <div className="bg-white/5 p-3 rounded-lg">
+                                                <span className="text-gray-500 text-xs block">Entrada</span>
+                                                <span className="font-bold text-lg">{selected.hasDownPayment === null ? "Não informado" : selected.hasDownPayment ? formatCurrency(selected.downPaymentValue || 0) : "Não"}</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
+                        <div className="flex justify-end gap-3 shrink-0 px-4 py-3 sm:px-6 border-t border-white/10">
                             <Button
                                 variant="ghost"
                                 onClick={() => setShowViewModal(false)}
@@ -431,8 +423,8 @@ export default function SimulacoesPage() {
                                 WhatsApp
                             </Button>
                         </div>
-                    </div>
-                </div>
+                    </DialogContent>
+                </Dialog>
             )}
 
             {/* ------------------ MODAL EDITAR (Custom Styles) ------------------ */}
