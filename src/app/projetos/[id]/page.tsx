@@ -6,6 +6,7 @@ import { projectCity } from '@/lib/local-evidence';
 import { regionalSlug } from '@/lib/regional-pages';
 import { ORGANIZATION_ID, pageMetadata, SITE_URL } from '@/lib/seo';
 import type { Metadata } from 'next';
+import ProjectGallery from '@/components/ProjectGallery';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MapPin, Zap, ArrowLeft, BatteryCharging, PanelTop, Leaf, Wallet, ArrowRight } from 'lucide-react';
@@ -97,16 +98,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                             </div>
                         </div>
 
-                        <div
-                            className="relative rounded-3xl overflow-hidden shadow-2xl shadow-primary/10 border border-white/10 aspect-[4/3] lg:aspect-auto lg:h-full"
-                        >
-                            <img
-                                src={project.photos?.[0] || 'https://images.unsplash.com/photo-1548613053-220d938b8ca7?w=800&q=80'}
-                                alt={project.name} width={1200} height={900} fetchPriority="high"
-                                className="w-full h-full object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                        </div>
+                        <ProjectGallery photos={project.photos || []} name={project.name} />
                     </div>
 
                     {/* Impact & Simulations Section */}
