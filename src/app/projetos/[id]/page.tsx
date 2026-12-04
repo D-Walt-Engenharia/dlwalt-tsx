@@ -151,39 +151,31 @@ export default async function ProjectDetailPage({ params }: Props) {
                         </div>
 
                         {/* Cumulative Savings Chart */}
-                        <div className="bg-zinc-900/30 border border-white/5 rounded-3xl p-8 md:p-12 mb-12">
-                            <h3 className="text-2xl font-bold mb-8 text-center">Projeção de Economia Acumulada</h3>
-                            <div className="flex flex-col md:flex-row items-end justify-center gap-4 h-64 md:h-80 w-full max-w-4xl mx-auto">
-                                {[
-                                    { year: '1 Ano', value: annualSavings, color: 'bg-primary/40' },
-                                    { year: '5 Anos', value: annualSavings * 5, color: 'bg-primary/60' },
-                                    { year: '10 Anos', value: annualSavings * 10, color: 'bg-primary/80' },
-                                    { year: '25 Anos', value: annualSavings * 25, color: 'bg-primary' },
-                                ].map((item, index) => (
-                                    <div key={index} className="flex flex-col items-center justify-end w-full md:w-1/4 h-full group">
-                                        <div className="mb-2 text-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <span className="text-sm font-bold text-white bg-zinc-800 px-2 py-1 rounded">
-                                                R$ {item.value.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}
-                                            </span>
-                                        </div>
-                                        <div
-                                            className={`w-full ${item.color} rounded-t-xl transition-all duration-1000 ease-out relative hover:brightness-110`}
-                                            style={{ height: `${(index + 1) * 25}%` }}
-                                        >
-                                            <div className="absolute top-2 w-full text-center text-xs md:text-sm font-bold text-black/70">
-
+                        <section aria-labelledby="projecao-economia" className="bg-zinc-900/30 border border-white/5 rounded-3xl p-5 sm:p-8 md:p-12 mb-12">
+                            <h3 id="projecao-economia" className="text-2xl font-bold mb-8 text-center">Projeção de Economia Acumulada</h3>
+                            {Number.isFinite(annualSavings) && kwp > 0 ? (
+                                <ul className="mx-auto max-w-3xl space-y-5">
+                                    {[1, 5, 10, 25].map((years) => (
+                                        <li key={years}>
+                                            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                                                <span className="text-gray-300">{years} {years === 1 ? 'ano' : 'anos'}</span>
+                                                <strong className="text-white tabular-nums">
+                                                    R$ {(annualSavings * years).toLocaleString('pt-BR')}
+                                                </strong>
                                             </div>
-                                        </div>
-                                        <div className="mt-4 text-center">
-                                            <p className="text-gray-400 font-medium">{item.year}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <p className="text-center text-gray-500 text-sm mt-8">
+                                            <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                                                <div className="h-full rounded-full bg-sky-400" style={{ width: `${annualSavings > 0 ? years / 25 * 100 : 0}%` }} />
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="text-center text-gray-300">Projeção indisponível para este projeto.</p>
+                            )}
+                            <p className="mx-auto mt-8 max-w-3xl text-center text-gray-400 text-sm leading-relaxed">
                                 *Simulação ilustrativa com 125 kWh/kWp ao mês e R$ 0,92/kWh, sem inflação tarifária. Não representa geração medida nem garantia de economia; consumo, perdas e tarifas variam.
                             </p>
-                        </div>
+                        </section>
                     </div>
 
                     {/* CTA Section */}
