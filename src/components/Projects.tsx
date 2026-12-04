@@ -79,6 +79,11 @@ export async function Projects() {
                         </Link>
                     ))}
                 </div>
+                <div className="mt-6 flex justify-center">
+                    <Link href="/projetos" className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#0061cc] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#0759af] sm:w-auto">
+                        Ver todos os projetos <ArrowRight size={18} aria-hidden="true" />
+                    </Link>
+                </div>
                 {cities.length > 0 && <nav aria-label="Atendimento nas cidades destes projetos" className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
                     {cities.map(city => <Link key={city} href={`/${regionalSlug('energia-solar', city)}`} className="text-primary underline underline-offset-4">Energia solar em {city}</Link>)}
                 </nav>}
