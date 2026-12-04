@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { HomeHero } from "@/components/HomeHero";
 import styles from "@/components/HomePremium.module.css";
 import { HomeAbout, HomeServices } from "@/components/HomeOverview";
+import { HomeClients } from "@/components/HomeClients";
 import { Projects } from "@/components/Projects";
 import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
@@ -93,6 +94,7 @@ export default function Home() {
       <HomeHero />
       <HomeAbout />
       <HomeServices />
+      <HomeClients />
       <Projects />
       <Testimonials />
       <FAQ />
