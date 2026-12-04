@@ -7,10 +7,16 @@ import { regionalSlug } from '@/lib/regional-pages';
 
 export type Project = PublicProject;
 
+function installedPower(project: PublicProject): number {
+    const kwp = Number(String(project.kwp).replace(',', '.'));
+    return Number.isFinite(kwp) && kwp > 0 ? kwp : 0;
+}
+
 export async function Projects() {
     let projects: PublicProject[];
     try {
-        projects = (await getAllContent('projects')).slice(0, 3);
+        const portfolio = await getAllContent('projects');
+        projects = portfolio.sort((a, b) => installedPower(b) - installedPower(a)).slice(0, 3);
     } catch {
         // An unavailable portfolio must not take the main commercial page down.
         return null;
