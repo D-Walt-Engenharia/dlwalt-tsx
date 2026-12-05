@@ -1,6 +1,6 @@
-/** Private-by-design diagnostic telemetry for the six-step financing funnel. */
-const STEP_NAMES = ['conta_energia', 'nome', 'whatsapp', 'cep', 'endereco', 'cpf'] as const;
-const ERRORS = ['invalid_input', 'cep_lookup_failed', 'cep_address_incomplete',
+/** Private-by-design diagnostic telemetry for the five-step financing funnel. */
+const STEP_NAMES = ['conta_energia', 'nome', 'whatsapp', 'cidade', 'cpf'] as const;
+const ERRORS = ['invalid_input',
   'request_rejected', 'request_timeout', 'request_unconfirmed', 'request_failed'] as const;
 
 export type FinancingFunnelError = (typeof ERRORS)[number];
@@ -11,8 +11,8 @@ type FunnelEventName = 'financing_form_start' | 'financing_conversation_step' |
 type FunnelEventParams = {
   step_number: number;
   step_name: (typeof STEP_NAMES)[number];
-  funnel_version: 2;
-  event_category: 'financing_funnel_v2';
+  funnel_version: 3;
+  event_category: 'financing_funnel_v3';
   event_label: (typeof STEP_NAMES)[number];
   error_code?: FinancingFunnelError;
 };
@@ -31,8 +31,8 @@ export function createFinancingFunnelTracker(send: SendFunnelEvent) {
       send(name, {
         step_number: step + 1,
         step_name: STEP_NAMES[step],
-        funnel_version: 2,
-        event_category: 'financing_funnel_v2',
+        funnel_version: 3,
+        event_category: 'financing_funnel_v3',
         event_label: STEP_NAMES[step],
         ...(code === undefined ? {} : { error_code: code }),
       });
@@ -62,12 +62,12 @@ export function createFinancingFunnelTracker(send: SendFunnelEvent) {
       emit('financing_step_error', step, code);
     },
     attempt() {
-      emit('financing_submit_attempt', 5);
+      emit('financing_submit_attempt', 4);
     },
     confirmed() {
       if (saved) return;
       saved = true;
-      emit('financing_submit_success', 5);
+      emit('financing_submit_success', 4);
     },
   };
 }
