@@ -43,8 +43,8 @@ function FinancingTestimonials() {
 }
 
 export default function FinancingFrame({ step, submitted, sending, children }: { step: number; submitted: boolean; sending: boolean; children: ReactNode }) {
-  const count = submitted || sending ? 6 : step + 1;
-  return <div className="guided-financing" data-stage={submitted || sending ? 6 : step}>
+  const count = submitted || sending ? 5 : step + 1;
+  return <div className="guided-financing" data-stage={submitted || sending ? 5 : step}>
     <header className="masthead"><div className="mast-inner">
       <Link href="/" aria-label="Página inicial da DWalt Energia"><Image className="brand" src="/logo-branca.svg" alt="DWalt Energia" width={133} height={34} unoptimized /></Link><SiteFlags />
     </div></header>
@@ -63,9 +63,9 @@ export default function FinancingFrame({ step, submitted, sending, children }: {
       <section className="desk" aria-label="Atendimento de simulação">
         <div className="conversation">
           <div className="service-line"><div className="service"><span className="agent-icon" aria-hidden="true"><MessagesSquare /></span>Atendimento DWalt</div>
-            <span className="step-count">{submitted ? 'Concluído' : sending ? 'Enviando' : count + ' de 6'}</span></div>
-          <div className="progress" role="progressbar" aria-label="Progresso do atendimento" aria-valuemin={0} aria-valuemax={6} aria-valuenow={count} aria-valuetext={submitted ? 'Pedido registrado' : 'Pergunta ' + count + ' de 6'}>
-            {Array.from({ length: 6 }, (_, i) => <i key={i} className={i < count ? 'on' : undefined} />)}
+            <span className="step-count">{submitted ? 'Concluído' : sending ? 'Enviando' : count + ' de 5'}</span></div>
+          <div className="progress" role="progressbar" aria-label="Progresso do atendimento" aria-valuemin={0} aria-valuemax={5} aria-valuenow={count} aria-valuetext={submitted ? 'Pedido registrado' : 'Pergunta ' + count + ' de 6'}>
+            {Array.from({ length: 5 }, (_, i) => <i key={i} className={i < count ? 'on' : undefined} />)}
           </div>
           {children}
           <div className="form-links"><Link href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">Política de Privacidade</Link>
