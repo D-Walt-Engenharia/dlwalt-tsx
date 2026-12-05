@@ -56,8 +56,8 @@ export default function FinancingFrame({ step, submitted, sending, children }: {
         </picture>
         <div className="cover-copy">
           <p className="eyebrow"><span aria-hidden="true" />Seu projeto solar começa aqui</p>
-          <h1 id="financing-page-title">Simule o financiamento da sua energia solar.</h1>
-          <p className="cover-sub">Conheça as condições para o seu projeto e receba o resultado pelo WhatsApp.</p>
+          <h1 id="financing-page-title">Simule o financiamento do seu kit solar.</h1>
+          <p className="cover-sub">A análise é gratuita. Informe sua conta de luz e receba o resultado pelo WhatsApp.</p>
         </div>
       </section>
       <section className="desk" aria-label="Atendimento de simulação">
@@ -78,7 +78,7 @@ export default function FinancingFrame({ step, submitted, sending, children }: {
       <h2 id="sobre-dwalt">Sobre a DWalt Energia</h2>
       <p>Há 10 anos, a DWalt Energia ajuda famílias e empresas em todo o estado de Rondônia a gerar a própria energia. Mais de 3 mil clientes já confiaram na nossa equipe, que cuida do projeto, da instalação e do suporte.</p>
       <p>Com o financiamento solar, a economia na conta de luz pode ajudar a pagar a parcela de um sistema que é seu. <strong>Quer saber se vale a pena no seu caso?</strong></p>
-      <p>Comece pelo valor médio da sua conta de luz. Ao concluir a simulação, você recebe pelo WhatsApp as condições para o seu projeto.</p>
+      <p>Comece pelo valor médio da sua conta de luz. Ao enviar o pedido, a DWalt analisa seu projeto e dá o retorno pelo WhatsApp.</p>
     </section>
     <FinancingTestimonials />
     <footer className="foot"><span>DWalt Energia</span><span>Energia que vem do alto.</span></footer>
