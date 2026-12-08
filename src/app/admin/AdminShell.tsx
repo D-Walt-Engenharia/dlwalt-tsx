@@ -138,7 +138,7 @@ export default function AdminLayout({
     );
 
     return (
-        <div className="flex h-screen bg-zinc-950 text-white overflow-hidden">
+        <div className="flex h-dvh bg-zinc-950 text-white overflow-hidden">
             {/* Sidebar Desktop */}
             <aside className="w-64 border-r border-white/10 bg-black/50 hidden md:flex flex-col">
                 <NavContent />
@@ -171,7 +171,7 @@ export default function AdminLayout({
                     <SiteFlags />
                 </header>
 
-                <div className="flex-1 overflow-y-auto p-4 md:p-8">
+                <div className="min-h-0 flex-1 overflow-y-auto p-4 md:p-8">
                     {children}
                 </div>
             </main>

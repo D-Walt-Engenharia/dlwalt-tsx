@@ -10,6 +10,8 @@ export const SmoothScroll = () => {
     const pathname = usePathname();
     useEffect(() => {
         if (isRegionalRoute(pathname)) return;
+        // The admin layout scrolls its content inside a fixed-height panel.
+        if (pathname === '/admin' || pathname?.startsWith('/admin/')) return;
         // Keep browser-native scrolling for the form and mobile keyboards.
         if (pathname === '/solicitar-orcamento' || pathname?.startsWith('/solicitar-orcamento/')) return;
         if (pathname === '/simular-financiamento' || pathname?.startsWith('/simular-financiamento/')) return;
