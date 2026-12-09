@@ -1,3 +1,4 @@
+import { reajusteEnergisa } from './src/lib/reajuste-energisa-2026';
 import type { NextConfig } from "next";
 import { regionalPages } from './src/lib/regional-pages';
 
@@ -7,6 +8,12 @@ const nextConfig: NextConfig = {
       source: `/${asset}.webp`,
       headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
     }));
+  },
+  async rewrites() {
+    return [{
+      source: `/blog/${reajusteEnergisa.slug}`,
+      destination: `/editorial/${reajusteEnergisa.slug}/noticia.html`,
+    }];
   },
   async redirects() {
     return [
