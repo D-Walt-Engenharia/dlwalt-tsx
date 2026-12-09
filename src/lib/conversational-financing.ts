@@ -18,7 +18,6 @@ export const initialConversation: ConversationalForm = {
   houseNumber: '', city: '', state: '', cpf: '', privacyAccepted: false,
 };
 
-const STATES = new Set(['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']);
 export const normalizePhone = (phone: string): string => phone.replace(/\D/g, '');
 export const normalizeCpf = (cpf: string): string => cpf.replace(/\D/g, '');
 export function cpfIsValid(raw: string): boolean {
@@ -46,15 +45,12 @@ export function validateConversationStep(step: number, form: ConversationalForm)
     case 2:
       if (!/^[1-9]{2}\d{8,9}$/.test(normalizePhone(form.phone))) return 'Informe um WhatsApp com DDD válido.';
       break;
-    case 3:
-      if (form.zipcode.replace(/\D/g, '').length !== 8) return 'Confira os 8 números do CEP.';
+    case 3: {
+      const city = form.city.trim().replace(/\s+/g, ' ');
+      if (city.length < 2 || city.length > 120 || !/\p{L}/u.test(city)) return 'Informe o nome da cidade.';
       break;
+    }
     case 4:
-      if (!form.street.trim()) return 'Informe a rua, linha rural ou referência do imóvel.';
-      if (!form.houseNumber.trim()) return 'Informe o número ou escolha Imóvel sem número.';
-      if (form.city.trim().length < 2 || !STATES.has(form.state.trim().toUpperCase())) return 'Confirme sua cidade e seu estado.';
-      break;
-    case 5:
       if (!cpfIsValid(form.cpf)) return 'Confira os 11 dígitos do CPF.';
       if (!form.privacyAccepted) return 'Confirme que leu as informações sobre o uso dos seus dados.';
       break;
