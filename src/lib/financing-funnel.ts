@@ -1,19 +1,22 @@
-/** Private-by-design diagnostic telemetry for the six-step financing funnel. */
-const STEP_NAMES = ['conta_energia', 'nome', 'whatsapp', 'cep', 'endereco', 'cpf'] as const;
-const ERRORS = ['invalid_input', 'cep_lookup_failed', 'cep_address_incomplete',
+/** Diagnostic telemetry for the public financing funnel. */
+export const FINANCING_STEPS = ['conta_energia', 'nome', 'whatsapp', 'cidade', 'cpf'] as const;
+export const FINANCING_FLOW_VERSION = 3;
+export const FINANCING_LAST_STEP = FINANCING_STEPS.length - 1;
+
+const ERRORS = ['invalid_input',
   'request_rejected', 'request_timeout', 'request_unconfirmed', 'request_failed'] as const;
 
 export type FinancingFunnelError = (typeof ERRORS)[number];
 type FunnelEventName = 'financing_form_start' | 'financing_conversation_step' |
-  `financing_advance_${(typeof STEP_NAMES)[number]}` | 'financing_invalid_step' | 'financing_step_error' |
+  `financing_advance_${(typeof FINANCING_STEPS)[number]}` | 'financing_invalid_step' | 'financing_step_error' |
   'financing_submit_attempt' | 'financing_submit_success';
 
 type FunnelEventParams = {
   step_number: number;
-  step_name: (typeof STEP_NAMES)[number];
-  funnel_version: 2;
-  event_category: 'financing_funnel_v2';
-  event_label: (typeof STEP_NAMES)[number];
+  step_name: (typeof FINANCING_STEPS)[number];
+  funnel_version: typeof FINANCING_FLOW_VERSION;
+  event_category: 'financing_funnel_v3';
+  event_label: (typeof FINANCING_STEPS)[number];
   error_code?: FinancingFunnelError;
 };
 type SendFunnelEvent = (name: FunnelEventName, parameters: FunnelEventParams) => void;
@@ -25,15 +28,15 @@ export function createFinancingFunnelTracker(send: SendFunnelEvent) {
   let started = false;
   let saved = false;
   function emit(name: FunnelEventName, step: number, code?: FinancingFunnelError) {
-    if (!Number.isInteger(step) || step < 0 || step >= STEP_NAMES.length) return;
+    if (!Number.isInteger(step) || step < 0 || step >= FINANCING_STEPS.length) return;
     if (code !== undefined && !ERRORS.includes(code)) return;
     try {
       send(name, {
         step_number: step + 1,
-        step_name: STEP_NAMES[step],
-        funnel_version: 2,
-        event_category: 'financing_funnel_v2',
-        event_label: STEP_NAMES[step],
+        step_name: FINANCING_STEPS[step],
+        funnel_version: FINANCING_FLOW_VERSION,
+        event_category: 'financing_funnel_v3',
+        event_label: FINANCING_STEPS[step],
         ...(code === undefined ? {} : { error_code: code }),
       });
     } catch { /* Optional measurement must never affect the financing form. */ }
@@ -50,9 +53,9 @@ export function createFinancingFunnelTracker(send: SendFunnelEvent) {
       emit('financing_form_start', 0);
     },
     advance(step: number) {
-      if (!Number.isInteger(step) || step < 0 || step >= STEP_NAMES.length || advanced.has(step)) return;
+      if (!Number.isInteger(step) || step < 0 || step >= FINANCING_STEPS.length || advanced.has(step)) return;
       advanced.add(step);
-      emit(`financing_advance_${STEP_NAMES[step]}`, step);
+      emit(`financing_advance_${FINANCING_STEPS[step]}`, step);
     },
     invalid(step: number) {
       // Keep the existing event name for historical comparability.
@@ -62,12 +65,12 @@ export function createFinancingFunnelTracker(send: SendFunnelEvent) {
       emit('financing_step_error', step, code);
     },
     attempt() {
-      emit('financing_submit_attempt', 5);
+      emit('financing_submit_attempt', FINANCING_LAST_STEP);
     },
     confirmed() {
       if (saved) return;
       saved = true;
-      emit('financing_submit_success', 5);
+      emit('financing_submit_success', FINANCING_LAST_STEP);
     },
   };
 }

@@ -50,9 +50,9 @@
 .guided-financing .service-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .guided-financing .service { display: inline-flex; align-items: center; gap: 10px; color: #dcece8; font-size: .94rem; font-weight: 700; }
 .guided-financing .agent-icon { width: 37px; height: 37px; flex: 0 0 37px; display: grid; place-items: center; background: #183e3c; border: 1px solid #306259; border-radius: 12px; color: #8cf3bc; }
-.guided-financing .agent-icon svg, .guided-financing .success-icon svg, .guided-financing .pin svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.guided-financing .agent-icon svg, .guided-financing .success-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .guided-financing .step-count { flex-shrink: 0; color: #b6c9d2; font-size: .82rem; font-weight: 640; font-variant-numeric: tabular-nums; }
-.guided-financing .progress { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 18px 0 32px; }
+.guided-financing .progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 18px 0 32px; }
 .guided-financing .progress i { display: block; height: 4px; border-radius: 8px; background: #334b5c; transition: background .2s; }
 .guided-financing .progress i.on { background: var(--green); }
 .guided-financing .step-body, .guided-financing .success { min-width: 0; }
@@ -76,27 +76,14 @@
 .guided-financing .primary { display: grid; place-items: center; width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid rgb(199 255 222 / 30%); border-radius: 11px; background: var(--green); color: #071f20; font-weight: 770; font-size: 1.02rem; }
 .guided-financing .primary:hover { background: #83edb9; }
 .guided-financing .primary:active { background: #54d898; }
-.guided-financing .back, .guided-financing .text-button { background: none; border: 0; color: #9cebc6; font-size: .88rem; font-weight: 670; }
+.guided-financing .back { background: none; border: 0; color: #9cebc6; font-size: .88rem; font-weight: 670; }
 .guided-financing .back { display: block; align-self: center; color: #cddee5; padding: 8px 13px; min-height: 42px; }
-.guided-financing .back:hover, .guided-financing .text-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.guided-financing .back:hover { text-decoration: underline; text-underline-offset: 3px; }
 .guided-financing .form-links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; margin-top: 22px; padding-top: 9px; border-top: 1px solid #304353; font-size: .81rem; color: var(--soft); min-height: 41px; }
 .guided-financing .fine-print { text-align: center; margin-top: 15px; color: var(--soft); font-size: .8rem; line-height: 1.45; }
 .guided-financing .fine-print span { margin: 0 3px; }
 .guided-financing .foot { display: flex; justify-content: space-between; align-items: center; color: var(--soft); font-size: .82rem; padding: 0 clamp(24px, 5.2vw, 78px) 24px; }
 .guided-financing .error { color: #ffc2b8; margin-top: 9px; font-size: .91rem; line-height: 1.4; }
-.guided-financing .address { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; margin-bottom: 15px; background: #112e39; border: 1px solid #2b5059; border-radius: 11px; }
-.guided-financing .pin { color: #87e5b4; display: flex; padding-top: 2px; }
-.guided-financing .address-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
-.guided-financing .address-copy strong { font-size: 1rem; line-height: 1.35; }
-.guided-financing .address-copy small { font-size: .84rem; color: #b2c8ca; line-height: 1.35; }
-.guided-financing .text-button { padding: 4px 0; min-height: 38px; }
-.guided-financing .address .text-button { flex-shrink: 0; align-self: center; }
-.guided-financing .field-label { display: block; font-size: .9rem; color: #d9e6e9; margin: 10px 0 6px; font-weight: 615; }
-.guided-financing .no-number { margin-top: 2px; min-height: 40px; }
-.guided-financing .editor { margin-bottom: 12px; }
-.guided-financing .editor .field-wrap { min-height: 49px; }
-.guided-financing .editor .field-wrap input { padding-block: 10px; }
-.guided-financing .city-row { display: grid; grid-template-columns: minmax(0, 1fr) 82px; gap: 10px; }
 .guided-financing .success-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: #9bf6c7; background: #1a423c; border: 1px solid #376858; margin-bottom: 17px; }
 .guided-financing .success-icon svg { width: 27px; height: 27px; stroke-width: 2.1; }
 .guided-financing .receipt { border: 1px solid #33525c; background: #102c36; border-radius: 11px; margin: 19px 0 12px; padding: 12px 15px; display: flex; flex-direction: column; gap: 4px; }
@@ -110,13 +97,12 @@
   .guided-financing .brand { width: 115px; }
   .guided-financing .flags img { width: 25px; height: 17px; }
   .guided-financing .layout { display: block; max-width: 630px; padding: 0 0 24px; }
-  .guided-financing .cover { min-height: 0; height: clamp(235px, 52vw, 316px); border-radius: 0; outline: none; }
+  .guided-financing .cover { min-height: 0; border-radius: 0; outline: none; }
   .guided-financing .cover-photo { object-position: 50% 40%; }
-  .guided-financing .cover::after { background: linear-gradient(180deg, rgb(5 16 28 / 3%) 5%, rgb(5 16 28 / 7%) 25%, rgb(5 18 30 / 68%) 51%, var(--navy) 98%); }
-  .guided-financing .cover-copy { padding: 0 20px 16px; text-align: center; }
-  .guided-financing .eyebrow { justify-content: center; gap: 7px; font-size: .72rem; letter-spacing: .12em; margin-bottom: 7px; }
-  .guided-financing .eyebrow span { width: 17px; height: 2px; }
-  .guided-financing h1 { max-width: 19ch; margin: 0 auto; font-size: clamp(1.86rem, 6.8vw, 2.7rem); line-height: 1.055; letter-spacing: -.052em; }
+  .guided-financing .cover::after { background: linear-gradient(180deg, rgb(5 16 28 / 74%), var(--navy) 100%); }
+  .guided-financing .cover-copy { position: relative; padding: 16px 20px 10px; text-align: center; }
+  .guided-financing .eyebrow { display: none; }
+  .guided-financing h1 { max-width: 19ch; margin: 0 auto; font-size: clamp(1.65rem, 6.5vw, 2.45rem); line-height: 1.055; letter-spacing: -.052em; }
   .guided-financing .cover-sub { margin: 7px auto 0; max-width: 37ch; font-size: .90rem; line-height: 1.32; }
   .guided-financing .desk { max-width: none; padding: 6px 14px 0; }
   .guided-financing .conversation { padding: 20px; border-radius: 18px; }
@@ -133,6 +119,10 @@
   .guided-financing .form-links { margin-top: 13px; padding-top: 3px; }
   .guided-financing .fine-print { margin-top: 11px; }
   .guided-financing .foot { display: none; }
+  .guided-financing[data-stage="0"] .conversation { padding-top: 13px; }
+  .guided-financing[data-stage="0"] .progress { margin: 8px 0 11px; }
+  .guided-financing[data-stage="0"] .fields { margin-top: 10px; }
+  .guided-financing[data-stage="0"] .actions { margin-top: 9px; }
   .guided-financing:not([data-stage="0"]) .cover { height: 8px; background: var(--navy); }
   .guided-financing:not([data-stage="0"]) .cover > *, .guided-financing:not([data-stage="0"]) .cover::after { visibility: hidden; }
   .guided-financing:not([data-stage="0"]) .desk { padding-top: 12px; }
@@ -155,7 +145,6 @@
 .guided-financing .send-state .financing-send-track { margin: 24px 0 10px; }
 .guided-financing .send-state small { color: var(--muted); font-size: .85rem; }
 .guided-financing .primary { text-decoration: none; }
-.guided-financing .lookup-note { font-size: .9rem; color: var(--muted); margin-top: 8px; }
 
 
 .guided-financing .company-intro {

@@ -36,11 +36,11 @@ type CreditAnalysisType = {
     downPaymentValue?: number | null;
 
     // ----- ADDRESS -----
-    zipcode: string;
-    street: string;
-    houseNumber: string;
+    zipcode: string | null;
+    street: string | null;
+    houseNumber: string | null;
     city: string;
-    state: string;
+    state: string | null;
     propertyType: string | null;
 
     createdAt: string;
@@ -384,9 +384,9 @@ export default function SimulacoesPage() {
                                 <div className="space-y-4">
                                     <h4 className="font-semibold text-green-400 uppercase text-xs tracking-wider">Localização & Imóvel</h4>
                                     <div className="space-y-2 text-sm text-gray-300">
-                                        <p><span className="text-gray-500 block text-xs">CEP</span> {selected.zipcode}</p>
+                                        <p><span className="text-gray-500 block text-xs">CEP</span> {selected.zipcode || "Não informado"}</p>
                                         <p><span className="text-gray-500 block text-xs">Endereço</span> {[selected.street, selected.houseNumber, selected.district].filter(Boolean).join(", ") || "Não informado"}</p>
-                                        <p><span className="text-gray-500 block text-xs">Cidade/UF</span> {selected.city}/{selected.state}</p>
+                                        <p><span className="text-gray-500 block text-xs">Cidade/UF</span> {[selected.city, selected.state].filter(Boolean).join("/")}</p>
                                         <p><span className="text-gray-500 block text-xs">Tipo de Imóvel</span> {selected.propertyType === "own" ? "Própria" : selected.propertyType === "rented" ? "Alugada" : "Não informado"}</p>
                                     </div>
 
