@@ -1,0 +1,32 @@
+[
+  {
+    "id": 2,
+    "name": "FRIGORIFICO GODOIS",
+    "category": "Comercial",
+    "location": "ARIQUEMES-RO",
+    "kwp": "187.00",
+    "panelCount": 308,
+    "originalPhoto": "https://api.dwalt.net/uploads/projects/1796318796167-7884.webp",
+    "localPhoto": "/projetos-realizados/frigorifico.webp"
+  },
+  {
+    "id": 12,
+    "name": "Hospital Monte Sinai",
+    "category": "Comercial",
+    "location": "Ariquemes – RO",
+    "kwp": "180.20",
+    "panelCount": 340,
+    "originalPhoto": "https://api.dwalt.net/uploads/projects/1796355786864-8408.jpeg",
+    "localPhoto": "/projetos-realizados/hospital.jpeg"
+  },
+  {
+    "id": 5,
+    "name": "Cooperativa dos Fundidores de Cassiterita da Amazônia",
+    "category": "Industrial",
+    "location": "Ariquemes – RO",
+    "kwp": "140.00",
+    "panelCount": 250,
+    "originalPhoto": "https://api.dwalt.net/uploads/projects/1796351427812-4615.webp",
+    "localPhoto": "/projetos-realizados/cooperativa.webp"
+  }
+]

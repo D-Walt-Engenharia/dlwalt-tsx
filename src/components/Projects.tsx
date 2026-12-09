@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getAllContent, type PublicProject } from '@/lib/public-content';
 
+import featuredProjects from '@/lib/data/featured-projects.json';
 import { projectCity } from '@/lib/local-evidence';
 import { regionalSlug } from '@/lib/regional-pages';
 
@@ -12,16 +13,24 @@ function installedPower(project: PublicProject): number {
     return Number.isFinite(kwp) && kwp > 0 ? kwp : 0;
 }
 
-export async function Projects() {
-    let projects: PublicProject[];
+type ProjectCard = Pick<PublicProject, 'id' | 'name' | 'category' | 'location' | 'city' | 'kwp' | 'panelCount'> & { photo: string };
+const originalPhotos = new Map(featuredProjects.map(project => [project.originalPhoto, project.localPhoto]));
+
+async function getFeaturedProjects(): Promise<ProjectCard[]> {
     try {
         const portfolio = await getAllContent('projects');
-        projects = portfolio.sort((a, b) => installedPower(b) - installedPower(a)).slice(0, 3);
+        return portfolio.sort((a, b) => installedPower(b) - installedPower(a)).slice(0, 3).map(project => {
+            const photo = project.photos?.[0];
+            return { ...project, photo: originalPhotos.get(photo) ?? photo };
+        });
     } catch {
-        // An unavailable portfolio must not take the main commercial page down.
-        return null;
+        // Keep the original approved cards available during an API outage.
+        return featuredProjects.map(project => ({ ...project, photo: project.localPhoto }));
     }
+}
 
+export async function Projects() {
+    const projects = await getFeaturedProjects();
     const cities = [...new Set(projects.map(projectCity).filter((city): city is string => Boolean(city)))];
     return (
         <section id="projects" className="py-24 bg-black text-white overflow-hidden">
@@ -52,7 +61,7 @@ export async function Projects() {
                         >
                             <div className="aspect-[16/10] overflow-hidden relative">
                                 <img
-                                    src={project.photos?.[0] || 'https://images.unsplash.com/photo-1548613053-220d938b8ca7?w=800&q=80'}
+                                    src={project.photo || 'https://images.unsplash.com/photo-1548613053-220d938b8ca7?w=800&q=80'}
                                     alt={project.name} width={800} height={500} loading="lazy" decoding="async"
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
